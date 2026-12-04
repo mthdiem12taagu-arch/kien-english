@@ -399,7 +399,7 @@ const store={get(k,d){try{const v=localStorage.getItem('fs-'+k);return v==null?d
 let voice=null,rate=store.get('rate',0.85);
 const rankV=x=>(/premium|cao cấp/i.test(x.name)?0:/enhanced|nâng cao/i.test(x.name)?1:/Ava|Samantha|Google US|Aria|Jenny|Zoe|Evan/i.test(x.name)?2:4)+(/en[-_]US/i.test(x.lang)?0:1);
 let voiceList=[];
-const pickV=()=>{try{const v=speechSynthesis.getVoices();voiceList=v.filter(x=>/^en/i.test(x.lang)).sort((a,b)=>rankV(a)-rankV(b));const saved=store.get('voice','');voice=(saved&&voiceList.find(x=>x.voiceURI===saved||x.name===saved))||voiceList[0]||null;if(typeof drawVoices==='function')drawVoices()}catch(e){}};
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voiceList=v.filter(x=>/^en/i.test(x.lang)).sort((a,b)=>rankV(a)-rankV(b));const saved=store.get('voice','');voice=saved==='__system'?null:((saved&&voiceList.find(x=>x.voiceURI===saved||x.name===saved))||voiceList[0]||null);if(typeof drawVoices==='function')drawVoices()}catch(e){}};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
 let capT;
 const ipaW=w=>{let k=w.toLowerCase().replace(/’/g,"'").replace(/^[^a-zà-ỹ']+|[^a-zà-ỹ']+$/g,'').replace(/^'+|'+$/g,'');if(!k)return '';const I=window.IPA||{};if(I[k])return I[k];if(k.includes('-')){const p=k.split('-').map(x=>I[x]);return p.every(Boolean)?p.join('-'):null}if(k.endsWith("'s")&&I[k.slice(0,-2)])return I[k.slice(0,-2)]+'z';if(k.endsWith('s')){const b=I[k.slice(0,-1)]||I[k.slice(0,-2)];if(b)return b+(/[ptkfθ]$/.test(b)?'s':/[sʃz]$/.test(b)?'ɪz':'z')}return null};
@@ -603,9 +603,9 @@ const PH=[['Khi chơi Lego',[['Which flag are you building?','Con đang ráp c�
 $('#phr').innerHTML=PH.map(g=>`<div class="pbox"><h3>${g[0]}</h3>${g[1].map(p=>`<button class="ph" data-p="${p[0].replace(/"/g,'&quot;')}">${icon('star',18).replace(IC.star,'<path d="M4 9v6h4l5 4V5L8 9z"/>')}<span>${p[0]}<em>${p[1]}</em></span></button>`).join('')}</div>`).join('');
 $('#phr').onclick=e=>{const b=e.target.closest('.ph');if(b)say(b.dataset.p)};
 const RT=[['Chậm',0.7],['Vừa',0.85],['Bình thường',1]];
-function drawVoices(){const sel=$('#voices');if(!sel)return;sel.innerHTML=voiceList.map(v=>`<option value="${escH(v.voiceURI||v.name)}" ${voice&&(v.voiceURI===voice.voiceURI)?'selected':''}>${rankV(v)<2?'★ ':''}${escH(v.name)} (${escH(v.lang)})</option>`).join('')||'<option>Không tìm thấy giọng tiếng Anh</option>';
+function drawVoices(){const sel=$('#voices');if(!sel)return;sel.innerHTML=`<option value="__system" ${store.get('voice','')==='__system'?'selected':''}>⚙️ Theo cài đặt của máy (Trợ năng → Giọng nói)</option>`+voiceList.map(v=>`<option value="${escH(v.voiceURI||v.name)}" ${store.get('voice','')!=='__system'&&voice&&(v.voiceURI===voice.voiceURI)?'selected':''}>${rankV(v)<2?'★ ':''}${escH(v.name)} (${escH(v.lang)})</option>`).join('')||'<option>Không tìm thấy giọng tiếng Anh</option>';
   $('#vnote').textContent=`Máy này có ${voiceList.length} giọng tiếng Anh. ★ = giọng chất lượng cao (Premium/Enhanced). Nếu giọng vừa tải chưa có trong danh sách: đóng hẳn trình duyệt rồi mở lại, hoặc khởi động lại máy.`}
-$('#voices').onchange=e=>{const v=voiceList.find(x=>(x.voiceURI||x.name)===e.target.value);if(v){voice=v;store.set('voice',v.voiceURI||v.name);say('Hello! I am your new voice. Let\'s learn English!')}};
+$('#voices').onchange=e=>{if(e.target.value==='__system'){voice=null;store.set('voice','__system');say('Hello! This is the voice from your phone settings.');return}const v=voiceList.find(x=>(x.voiceURI||x.name)===e.target.value);if(v){voice=v;store.set('voice',v.voiceURI||v.name);say('Hello! I am your new voice. Let\'s learn English!')}};
 $('#vtest').onclick=()=>say('Hello, Kien! This is the flag of Japan. It has a red circle.');
 const drawRates=()=>$('#rates').innerHTML=RT.map(r=>`<button class="pill ${r[1]===rate?'':'alt'}" data-r="${r[1]}">${r[0]}</button>`).join('');
 $('#rates').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;store.set('rate',rate);drawRates();say('Hello! This is my voice.')};
