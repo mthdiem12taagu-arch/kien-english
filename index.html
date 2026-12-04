@@ -358,6 +358,7 @@ img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-
       <li><b>About Me</b>: bé làm “hộ chiếu” giới thiệu bản thân và nghe 10 bạn nhỏ các nước tự giới thiệu, rồi đáp lại.</li></ul></div>
     <div class="pbox"><h3>Cài đặt</h3>
       <p style="margin:0 0 8px">Tốc độ đọc:</p><div class="bar" style="justify-content:flex-start" id="rates"></div>
+      <p style="margin:14px 0 8px">Giọng đọc tiếng Anh:</p><div class="bar" style="justify-content:flex-start"><select id="voices" style="font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%"></select><button class="pill" id="vtest">Nghe thử</button></div><p class="hint" id="vnote" style="margin:6px 0 0"></p>
       <p style="margin:14px 0 8px">Sao bé đã có: <b id="starN2">0</b></p><button class="pill alt" id="reset">Đặt lại sao về 0</button>
       <p class="hint" style="margin-top:14px">Giọng đọc dùng giọng tiếng Anh có sẵn trên máy (iPad/điện thoại/máy tính). Nếu không nghe tiếng, kiểm tra nút gạt im lặng và âm lượng.</p></div>
   </div>
@@ -396,7 +397,9 @@ const store={get(k,d){try{const v=localStorage.getItem('fs-'+k);return v==null?d
 
 /* ---------- voice ---------- */
 let voice=null,rate=store.get('rate',0.85);
-const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Ava/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+const rankV=x=>(/premium|cao cấp/i.test(x.name)?0:/enhanced|nâng cao/i.test(x.name)?1:/Ava|Samantha|Google US|Aria|Jenny|Zoe|Evan/i.test(x.name)?2:4)+(/en[-_]US/i.test(x.lang)?0:1);
+let voiceList=[];
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voiceList=v.filter(x=>/^en/i.test(x.lang)).sort((a,b)=>rankV(a)-rankV(b));const saved=store.get('voice','');voice=(saved&&voiceList.find(x=>x.voiceURI===saved||x.name===saved))||voiceList[0]||null;if(typeof drawVoices==='function')drawVoices()}catch(e){}};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
 let capT;
 const ipaW=w=>{let k=w.toLowerCase().replace(/’/g,"'").replace(/^[^a-zà-ỹ']+|[^a-zà-ỹ']+$/g,'').replace(/^'+|'+$/g,'');if(!k)return '';const I=window.IPA||{};if(I[k])return I[k];if(k.includes('-')){const p=k.split('-').map(x=>I[x]);return p.every(Boolean)?p.join('-'):null}if(k.endsWith("'s")&&I[k.slice(0,-2)])return I[k.slice(0,-2)]+'z';if(k.endsWith('s')){const b=I[k.slice(0,-1)]||I[k.slice(0,-2)];if(b)return b+(/[ptkfθ]$/.test(b)?'s':/[sʃz]$/.test(b)?'ɪz':'z')}return null};
@@ -410,7 +413,7 @@ const viW=w=>(window.viWord&&window.viWord(w))||'',viL=t=>(window.viLine&&window
 function cap(t){const c=$('#cap');c.innerHTML=escH(t)+`<small class="ipa">${escH(ipaOf(t))}</small>`;c.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>c.classList.remove('on'),Math.max(ipaOn?4000:2600,t.length*(ipaOn?120:90)))}
 const mkU=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.08;return u};
 function say(t){cap(t);try{speechSynthesis.cancel();speechSynthesis.speak(mkU(t))}catch(e){}}
-function sayL(t,lang){try{const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase().slice(0,2)));if(!v)return false;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=Math.min(rate,.85);speechSynthesis.speak(u);return true}catch(e){return false}}
+function sayL(t,lang){try{const v=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase().slice(0,2))).sort((a,b)=>rankV(a)-rankV(b))[0];if(!v)return false;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=Math.min(rate,.85);speechSynthesis.speak(u);return true}catch(e){return false}}
 
 /* ---------- stars ---------- */
 let stars=store.get('stars',0);
@@ -600,13 +603,17 @@ const PH=[['Khi chơi Lego',[['Which flag are you building?','Con đang ráp c�
 $('#phr').innerHTML=PH.map(g=>`<div class="pbox"><h3>${g[0]}</h3>${g[1].map(p=>`<button class="ph" data-p="${p[0].replace(/"/g,'&quot;')}">${icon('star',18).replace(IC.star,'<path d="M4 9v6h4l5 4V5L8 9z"/>')}<span>${p[0]}<em>${p[1]}</em></span></button>`).join('')}</div>`).join('');
 $('#phr').onclick=e=>{const b=e.target.closest('.ph');if(b)say(b.dataset.p)};
 const RT=[['Chậm',0.7],['Vừa',0.85],['Bình thường',1]];
+function drawVoices(){const sel=$('#voices');if(!sel)return;sel.innerHTML=voiceList.map(v=>`<option value="${escH(v.voiceURI||v.name)}" ${voice&&(v.voiceURI===voice.voiceURI)?'selected':''}>${rankV(v)<2?'★ ':''}${escH(v.name)} (${escH(v.lang)})</option>`).join('')||'<option>Không tìm thấy giọng tiếng Anh</option>';
+  $('#vnote').textContent=`Máy này có ${voiceList.length} giọng tiếng Anh. ★ = giọng chất lượng cao (Premium/Enhanced). Nếu giọng vừa tải chưa có trong danh sách: đóng hẳn trình duyệt rồi mở lại, hoặc khởi động lại máy.`}
+$('#voices').onchange=e=>{const v=voiceList.find(x=>(x.voiceURI||x.name)===e.target.value);if(v){voice=v;store.set('voice',v.voiceURI||v.name);say('Hello! I am your new voice. Let\'s learn English!')}};
+$('#vtest').onclick=()=>say('Hello, Kien! This is the flag of Japan. It has a red circle.');
 const drawRates=()=>$('#rates').innerHTML=RT.map(r=>`<button class="pill ${r[1]===rate?'':'alt'}" data-r="${r[1]}">${r[0]}</button>`).join('');
 $('#rates').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;store.set('rate',rate);drawRates();say('Hello! This is my voice.')};
 $('#reset').onclick=()=>{stars=0;store.set('stars',0);showStars()};
 
 const pic=(p,cls='em')=>!p?'':(/^(v|k|c|sh|n):/.test(p)&&window.P2PIC)?window.P2PIC(p):(cls==='em'&&!/^[fs]:/.test(p)&&(p.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu)||[]).length>1)?`<span class="em em2">${p}</span>`:p.startsWith('f:')?fimg(p.slice(2)):p.startsWith('s:')?sv(sgn(p.slice(2)).d):`<span class="${cls}">${p}</span>`;
 window.APP={SG,D,flagLine,say,sayL,cap,mkU,win,party,fimg,furl,sv,sgn,pic,openCard,closeCard,ipaOf,ipaW,viW,viL,rnd,shuf,store,disp,NM,codes:Object.keys(F),rate:()=>rate,cols,COL,F};
-drawFlags();setTpl('v3');drawRates();showStars();go(location.hash.slice(1));twParse(document.body);
+drawFlags();setTpl('v3');drawRates();pickV();showStars();go(location.hash.slice(1));twParse(document.body);
 }
 </script>
 <script src="topics.js"></script>
