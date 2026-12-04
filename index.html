@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flags and Signs English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, calm, big — a 4-year-old taps, a parent reads.
+   IDEA: a road map + sign board; every lesson is a sign on the street of flags.
+   PICTURE: real flags of every country and hand-drawn road signs, large.
+   COLOUR and TYPE: road-sign blue, highway yellow, asphalt; Overpass (Highway Gothic heir).
+   LAYOUT: home of 6 big picture tiles; each game fills the screen, Home always top-left. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#1b1f26,#eef1f5);--soft:light-dark(#eef2f8,#1f242c);--card:light-dark(#ffffff,#232933);--line:light-dark(#d9dee7,#363d49);--blue:#1f5fbf;--yel:#ffc928;--asph:#2b2f36;--ok:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+.fl{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.12);background:#fff}
+.em2{white-space:nowrap}.wgrid .em2{font-size:38px}.card .big .em2{font-size:96px}.opt .em2{font-size:44px}.qpic .em2{font-size:90px}.spic .em2{font-size:90px}
+img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-block}
+.fl.sq{aspect-ratio:1;width:75%;margin:0 auto;object-fit:contain}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 120px}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:var(--blue);color:#fff}
+.top .home{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.top h1{font-size:clamp(20px,3vw,28px);font-weight:900;flex:1}
+.stars{display:flex;align-items:center;gap:6px;background:var(--yel);color:#2b2200;font-weight:900;font-size:22px;padding:4px 14px 2px;border-radius:999px}
+.stars.bump{animation:pop .5s}
+.ipab{min-height:40px;padding:2px 12px;border-radius:999px;font-weight:900;font-size:15px;background:rgba(255,255,255,.16);color:#fff}
+.ipab[aria-pressed=true]{background:#fff;color:#1f5fbf}
+.ipa{display:block;font:500 15px/1.35 Roboto,"Noto Sans","Segoe UI","Lucida Sans Unicode",Arial,sans-serif;color:light-dark(#6a4cc9,#c4b2ff);letter-spacing:0;text-decoration:none}
+.noipa .ipa{display:none!important}
+.vi{display:block;font:600 14px/1.35 system-ui,sans-serif;color:light-dark(#7a6a55,#c9b89c);font-style:normal}
+.novi .vi{display:none!important}
+.viw{text-align:center;font-size:18px;margin-top:-4px}.cline .vi{font-size:15px;margin-top:2px}
+.cline{margin:0;text-align:center;font-size:18px;font-weight:700}.cline .ipa{font-size:16px;margin-top:2px}
+.ipaw{text-align:center;font-size:20px;margin-top:-8px}
+.road{height:14px;background:repeating-linear-gradient(90deg,var(--yel) 0 34px,transparent 34px 60px) center/100% 4px no-repeat,var(--asph)}
+</style>
+<header class="top">
+  <button class="home" id="homeBtn" aria-label="Home"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button>
+  <h1 id="ttl">Flags and Signs</h1>
+  <button class="ipab" id="ipaBtn" aria-pressed="true" title="Phiên âm IPA">IPA</button>
+  <button class="ipab" id="viBtn" aria-pressed="false" title="Nghĩa tiếng Việt">VI</button>
+  <div class="stars" id="stars" aria-label="Stars"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#2b2200" d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><span id="starN">0</span></div>
+</header>
+<div class="road"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:22px}
+.hero h2{font-size:clamp(32px,5vw,50px);font-weight:900}
+.hero p{margin:0;max-width:62ch;color:light-dark(#4a5466,#aeb7c6)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.tile{display:grid;grid-template-rows:auto auto;gap:10px;padding:16px;border-radius:22px;background:var(--soft);text-align:left;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .pic{height:150px;border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative}
+.tile b{font-size:26px;font-weight:900;line-height:1.1}.tile small{display:block;font-size:15px;color:light-dark(#5a6375,#9aa4b4)}
+.trio{display:grid;grid-template-columns:repeat(3,64px);gap:8px;transform:rotate(-4deg)}
+</style>
+<main class="view on" id="v-home"><div class="wrap">
+  <div class="hero"><div style="display:flex;align-items:center;gap:14px"><div id="hchibi" style="width:84px;flex:none"></div><h2 id="hello">Hello, Kiên!</h2></div><p>Bấm vào hình để nghe tiếng Anh. Mỗi trò chơi đều đi từ quốc kỳ và biển báo — rồi mở sang màu sắc, con số, hình khối, con vật và câu nói hằng ngày.</p></div>
+  <div class="tiles" id="tiles"></div>
+  <button class="pill alt" id="fsBtn" style="margin-top:18px">Toàn màn hình (máy tính bảng)</button>
+</div></main>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.tabs button{flex:none;padding:8px 18px;border-radius:999px;background:var(--soft);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.grid button{display:grid;gap:6px;padding:6px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.15;text-align:center}
+.grid button:hover{background:var(--soft)}
+.sgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.sgrid svg{width:100%;height:auto;aspect-ratio:1}
+.hint{margin:0 0 14px;color:light-dark(#5a6375,#9aa4b4);font-size:15px}
+</style>
+<section class="view" id="v-flags"><div class="wrap">
+  <div class="tabs" id="ctabs"></div>
+  <p class="hint">Chạm vào lá cờ: bé nghe tên nước, màu sắc và hình trên cờ. Sau đó bấm “Your turn” để bé nói lại.</p>
+  <div class="grid" id="fgrid"></div>
+</div></section>
+
+<section class="view" id="v-signs"><div class="wrap">
+  <p class="hint">Biển báo dạy bé động từ và câu lệnh: stop, go, slow down, turn left… Chạm để nghe.</p>
+  <div class="grid sgrid" id="sgrid"></div>
+</div></section>
+
+<style>
+.em{font-size:64px;line-height:1.15;display:block;text-align:center}
+.card .big .em{font-size:150px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.wgrid button{display:grid;gap:4px;padding:10px 6px;border-radius:18px;background:var(--soft);font-weight:900;font-size:17px;line-height:1.15;align-content:start}
+.wgrid .ipa{font-size:14px}
+.wgrid button .fl,.wgrid button svg{width:84%;justify-self:center}
+.tabs button .te{font-size:22px;margin-right:4px}
+.bridge{display:flex;align-items:center;gap:12px;justify-content:center;background:var(--soft);border-radius:16px;padding:8px 14px;font-weight:700}
+.bridge .fl,.bridge svg{width:64px;flex:none}
+.opt .em{font-size:72px}
+.sent{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font:900 clamp(34px,6vw,58px)/1.15 Overpass,sans-serif}
+.sent button{padding:2px 8px;border-radius:12px;min-height:56px;transition:background .15s,color .15s}
+.sent button{display:inline-flex;flex-direction:column;align-items:center}.sent .ipa{font-size:max(13px,.34em);font-weight:500;margin-top:2px}
+.sent .sw .ipa{text-decoration:none}
+.sent .sw span{color:var(--blue);text-decoration:underline 4px;text-underline-offset:8px}
+.sent .hl{background:var(--yel);color:#2b2200}
+.spic{width:min(300px,70%);margin:0 auto}
+.spic .em{font-size:130px}
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px}
+.slots span{min-width:80px;border-bottom:5px solid var(--line);font:900 40px/1.3 Overpass,sans-serif;text-align:center;padding:0 6px}
+.tiles2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tiles2 button{font:900 36px/1.2 Overpass,sans-serif;padding:8px 22px;border-radius:16px;background:var(--soft);box-shadow:0 4px 0 var(--line)}
+.tiles2 button.glow{outline:5px solid var(--yel)}
+.tiles2 button.used{visibility:hidden}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.shake{animation:shake .3s}
+.wopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(560px,100%)}
+.wopts button{font:900 clamp(40px,8vw,64px)/1.2 Overpass,sans-serif;padding:18px;border-radius:20px;background:var(--soft)}
+.pass{background:linear-gradient(160deg,#1f5fbf,#16428a);color:#fff;border-radius:26px;padding:20px;display:grid;gap:16px}
+.pass h3{font-size:26px;font-weight:900;letter-spacing:.02em}
+.pgrid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pass input,.pass select{font:inherit;font-size:20px;font-weight:700;padding:8px 12px;border-radius:12px;border:0;width:100%;min-height:48px;color:#1b1f26;background:#fff}
+.pass label{display:grid;gap:4px;font-weight:700}
+.ages{display:flex;gap:8px;flex-wrap:wrap}.ages button{width:52px;border-radius:12px;background:rgba(255,255,255,.18);font-weight:900;font-size:22px}
+.ages button[aria-pressed=true]{background:var(--yel);color:#2b2200}
+.likes{display:flex;flex-wrap:wrap;gap:8px}
+.likes button{display:flex;align-items:center;gap:6px;padding:4px 14px 4px 6px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:700}
+.likes button[aria-pressed=true]{background:#fff;color:#1b1f26}
+.likes .fl,.likes svg{width:34px}.likes .em{font-size:26px}
+.mlines{display:grid;gap:6px;background:#fff;color:#1b1f26;border-radius:18px;padding:12px 16px}
+.mlines .ipa{font-size:14px;margin-top:2px}
+.mlines button{text-align:left;font-size:clamp(20px,3vw,26px);font-weight:900;padding:4px 0}
+.stk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1}
+.stk .si{height:52px;display:flex;align-items:center;justify-content:center}.stk .si .fl{width:64px}.stk .si .em{font-size:44px}
+.stk small{font-size:14px;font-weight:700;color:#5a6375}
+.mlines .sep{margin:0 4px}.num{font-size:1.25em;color:#1f5fbf}
+.fromb{background:#fff;border-radius:14px;padding:6px;width:120px}
+.fpick{background:#fff;color:#1b1f26;border-radius:18px;padding:12px}
+.fpick .tabs button{background:#eef2f8;color:#1b1f26}.fpick .tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.fpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;max-height:300px;overflow:auto}
+.fpg button{padding:3px;border-radius:8px}.fpg button.on{outline:4px solid var(--yel)}
+.likes2{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px}
+.likes2 button{height:72px;border-radius:18px;background:rgba(255,255,255,.16);display:grid;place-items:center;padding:8px}
+.likes2 button .em{font-size:40px}.likes2 button .fl{width:52px}.likes2 button svg{height:52px}
+.likes2 button[aria-pressed=true]{background:#fff;outline:4px solid var(--yel)}
+.friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:12px}
+.friends button{display:grid;justify-items:center;gap:4px;background:var(--soft);border-radius:20px;padding:12px;font-weight:900;font-size:19px}
+.friends .fl{width:70px}
+</style>
+<section class="view" id="v-topics"><div class="wrap">
+  <div class="tabs" id="ttabs"></div>
+  <div class="bar" id="tmode" style="justify-content:flex-start;margin-bottom:12px"></div>
+  <div id="tbody"></div>
+  <p class="hint" style="margin-top:16px">Ôn lại từ PF1 và mở rộng thêm. Chạm vào hình: bé nghe từ, câu ngắn, và một câu nối về cờ hoặc biển báo. “Play” là trò nghe và chọn hình.</p>
+</div></section>
+<section class="view" id="v-sight"><div class="wrap">
+  <div class="bar" id="smode" style="justify-content:flex-start;margin-bottom:12px"></div>
+  <div class="tabs" id="ssets"></div>
+  <div id="sbody" class="quiz"></div>
+  <p class="hint" style="margin-top:16px">Sight words là những từ hay gặp nhất (I, see, a, the, is, like, can…). Bé không cần đánh vần: chỉ cần nghe, nhìn chữ sáng lên theo giọng đọc và nhớ mặt chữ. Từ màu xanh gạch chân là sight word của bộ đó. Chạm vào từng chữ để nghe riêng chữ đó.</p>
+</div></section>
+<style>
+.scene{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.scene svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.hs.bn{animation:pop .5s}
+.hs.no{opacity:.35}
+.vi{color:light-dark(#5a6375,#9aa4b4);font-size:16px;text-align:center;margin:0}
+.pdots{display:flex;gap:6px;justify-content:center}.pdots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.pdots i.on{background:var(--blue)}
+#jmap{width:min(520px,100%);margin:0 auto;display:block}
+#jmap .stop{cursor:pointer}
+#chw{transition:transform 1.2s ease-in-out}
+@keyframes bob{50%{transform:translateY(-4px)}}.bob{animation:bob 1s infinite}
+.hud{position:fixed;left:12px;bottom:12px;z-index:55;display:none;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-weight:900;font-size:18px}
+.hud.on{display:flex}.hud svg{width:46px;height:46px}
+</style>
+<style>
+.sgb{background:var(--asph)!important;color:#fff!important}.sgb[aria-pressed=true]{background:var(--yel)!important;color:#2b2200!important}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.stl button{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border-radius:20px;background:var(--soft)}
+.stl .ste{font-size:52px;line-height:1.1}.stl b{font-size:20px;font-weight:900;line-height:1.15}.stl small{font-size:14px;color:light-dark(#5a6375,#9aa4b4)}
+.p2units{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.p2units button{display:grid;justify-items:center;gap:2px;padding:14px 8px;border-radius:20px;background:var(--soft)}
+.p2units .p2e{font-size:54px;line-height:1.1}.p2units small{font-size:14px;font-weight:700;color:var(--blue)}.p2units b{font-size:19px;font-weight:900}
+.p2s{width:100%;height:auto;display:block}.wgrid .p2s{width:70%;justify-self:center}
+.p2n{display:block;font:900 72px/1 Overpass,sans-serif;color:var(--blue);text-align:center}
+.p2w button{position:relative}.brdot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 2px #fff}
+.bridgeb{text-align:left;border:0;cursor:pointer}.bridgeb.seen{outline:3px solid var(--ok)}
+.p2w button.core{box-shadow:inset 0 0 0 3px var(--blue)}
+.p2val{display:block;width:100%;text-align:left;background:#fff6d6;color:#2b2200;border-radius:16px;padding:10px 16px;font-weight:900;font-size:19px;margin:10px 0}
+.rep{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px;margin:0 auto}.rep span .em{font-size:48px}.rep span{display:block;min-width:56px}.rep .fl{width:80px}.rep .p2s{width:64px}
+.opt .rep span .em{font-size:30px}.opt .rep span{min-width:34px}
+.qa{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.qrow{display:flex;align-items:center;gap:12px}.qrow.r{justify-content:flex-end}
+.qch{width:90px;flex:none}.qch svg{width:100%;height:auto;display:block}
+.bub{background:var(--soft);border-radius:22px;padding:12px 18px;font-size:clamp(22px,4vw,32px);font-weight:900;text-align:left;max-width:80%}
+.qrow.r .bub{background:#ffe3ef;color:#2b1d24}.bub.hid #atxt{opacity:.4}
+.qpic{width:min(300px,70%);margin:0 auto}.qpic .em{font-size:140px}.qpic .rep span .em{font-size:64px}
+.p2big .em{font-size:150px}
+</style>
+<style>
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;width:min(720px,100%)}.mtc{display:grid;gap:12px}
+.mtc button{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:18px;background:var(--soft);min-height:76px;font-size:22px;text-align:left}.mtc button .em{font-size:44px}.mtc button .fl{width:64px}.mtc button svg{width:56px;height:auto}
+#mtr button{justify-content:center;text-align:center;font-size:24px;background:#fff6d6;color:#2b2200}
+.mtc button.sel{outline:5px solid var(--yel)}.mtc button.ok{background:var(--ok)!important;color:#fff!important}
+.sbins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;width:min(760px,100%)}
+.sbin{display:grid;justify-items:center;gap:4px;padding:12px;border-radius:22px;background:var(--soft);border:3px dashed var(--line);min-height:200px;align-content:start}
+.sbin .em{font-size:48px}.sbin .p2s{width:60px}.sbin b{font-size:20px}.sbx{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.sbx span{width:44px}.sbx .em{font-size:30px}.sbx .fl{width:44px}.sbx svg{width:40px;height:auto}
+.scur{display:grid;place-items:center;animation:pop .4s}.scur .em{font-size:110px}.scur .fl{width:160px}.scur svg{width:130px;height:auto}
+.pseq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.pseq span{width:80px;display:grid;place-items:center}.pseq .em{font-size:60px}.pseq .fl{width:80px}.pseq svg{width:70px;height:auto}
+.pq{height:70px;border:4px dashed var(--blue);border-radius:14px;font:900 44px Overpass,sans-serif;color:var(--blue)}
+.opt small{display:block;font-size:16px;font-weight:900;line-height:1.2;margin-top:4px}.opt small .ipa{font-size:13px;font-style:normal}
+.sq{position:relative}.sqn{position:absolute;top:6px;left:10px;font:900 30px Overpass,sans-serif;color:#fff}
+.wmap{width:100%;height:auto;display:block;margin-top:10px}.wc{cursor:pointer}.wc:hover path{filter:brightness(1.05)}
+.wcl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.wcl button{display:grid;gap:6px;padding:12px;border-radius:20px;background:var(--soft);justify-items:center}.wcl b{font-size:20px}.wmini{display:flex;gap:6px}.wmini .em{font-size:34px}.wmini svg{width:40px;height:auto}
+.wch{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
+.wtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.wtiles button{display:grid;justify-items:center;gap:4px;padding:14px 8px;border-radius:20px;background:var(--soft)}.wtiles .em{font-size:72px}.wtiles .p2s{width:110px}.wtiles b{font-size:18px;text-align:center}.wtiles small{font-size:13px;color:var(--blue);font-weight:700}
+</style>
+<section class="view" id="v-think"><div class="wrap" id="tkbody"></div></section>
+<section class="view" id="v-world"><div class="wrap" id="wbody" style="display:grid;gap:12px"></div></section>
+<section class="view" id="v-pf2"><div class="wrap" id="p2body"></div></section>
+<section class="view" id="v-journey"><div class="wrap" id="jbody"></div></section>
+<section class="view" id="v-story"><div class="wrap" id="stbody" style="display:grid;gap:14px"></div></section>
+<section class="view" id="v-hunt"><div class="wrap" id="hbody" style="display:grid;gap:14px"></div></section>
+<section class="view" id="v-me"><div class="wrap" id="mebody"></div></section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,20,.55);display:none;place-items:center;padding:14px}
+.modal.on{display:grid}
+.card{width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--card);border-radius:26px;padding:22px;display:grid;gap:16px;animation:pop .35s}
+.card .big{width:min(100%,360px);justify-self:center;cursor:pointer}
+.card .big svg{width:100%;height:auto;display:block}
+.card h3{font-size:clamp(32px,6vw,46px);font-weight:900;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 16px 4px 8px;border-radius:999px;background:var(--soft);font-weight:700;font-size:18px}
+.dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.act{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:18px;background:var(--soft);font-weight:900;font-size:16px}
+.act.main{background:var(--yel);color:#2b2200}
+.turn{display:none;text-align:center;gap:10px}.turn.on{display:grid}
+.turn .say{font-size:clamp(30px,7vw,48px);font-weight:900;color:var(--blue);animation:pop .5s}
+.good{justify-self:center;display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--ok);color:#fff;font-weight:900;font-size:20px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+
+<style>
+.quiz{display:grid;gap:18px;justify-items:center}
+.q{font-size:clamp(28px,5vw,44px);font-weight:900;text-align:center}
+.qshow{width:min(320px,80%)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(640px,100%)}
+.opt{padding:10px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:44px;font-weight:900;min-height:110px}
+.opt svg{width:min(150px,100%);height:auto}
+.opt.no{opacity:.35}.opt.yes{background:var(--ok);color:#fff;animation:pop .5s}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pill{padding:10px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:900}
+.pill.alt{background:var(--soft);color:var(--ink)}
+</style>
+<section class="view" id="v-find"><div class="wrap"><div class="quiz" id="quiz"></div></div></section>
+
+<style>
+.paint{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:700px){.paint{grid-template-columns:minmax(0,1fr)}}
+#canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 2px var(--line),0 8px 24px rgba(0,0,0,.15);display:block;background:#fff}
+#canvas rect{cursor:pointer;stroke:#9aa3b2;stroke-width:1;stroke-dasharray:4 4}
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pal button{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+.pal button[aria-pressed=true]{outline:5px solid var(--yel);outline-offset:3px}
+.res{display:flex;align-items:center;gap:14px;min-height:90px;font-size:22px;font-weight:900}
+.res img{width:110px;flex:none}
+</style>
+<section class="view" id="v-paint"><div class="wrap">
+  <div class="bar" style="justify-content:flex-start;margin-bottom:14px" id="ptpl"></div>
+  <div class="paint">
+    <div><svg id="canvas" viewBox="0 0 300 200"></svg><div class="res" id="pres"></div></div>
+    <div style="display:grid;gap:16px"><div class="pal" id="pal"></div>
+      <div class="bar" style="justify-content:flex-start"><button class="pill" id="pchal">Make a flag for me!</button><button class="pill alt" id="pclr">Clear</button></div>
+      <p class="hint">Giống bé ráp Lego theo màu cờ: chọn màu (bé nghe tên màu), tô từng sọc. Tô xong, máy đoán đó là cờ nước nào. Nút “Make a flag for me” sẽ đố bé tô một lá cờ.</p></div>
+  </div>
+</div></section>
+
+<style>
+.lg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:600px){.lg{grid-template-columns:90px minmax(0,1fr)}}
+#tl,#roadsvg{width:100%;height:auto;display:block}
+.gobtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.gobtns button{border-radius:24px;padding:14px;display:grid;justify-items:center;gap:6px;font-size:28px;font-weight:900;background:var(--soft)}
+.gobtns svg{width:96px;height:96px}
+#car{transition:transform .6s ease}
+</style>
+<section class="view" id="v-light"><div class="wrap">
+  <div class="lg"><svg id="tl" viewBox="0 0 100 230"></svg><svg id="roadsvg" viewBox="0 0 600 220"></svg></div>
+  <div class="gobtns"><button id="bgo"></button><button id="bstop"></button></div>
+  <p class="hint" style="margin-top:14px">Đèn đổi màu và máy nói “Red light!” / “Green light!”. Bé bấm GO hoặc STOP cho đúng; xe chạy tới vạch đích thì thắng.</p>
+</div></section>
+
+<style>
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:20px}
+.pbox{background:var(--soft);border-radius:20px;padding:18px 20px}
+.pbox h3{font-size:22px;font-weight:900;margin-bottom:8px}
+.pbox ol,.pbox ul{margin:0;padding-left:20px}.pbox li{margin:4px 0}
+.ph{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);min-height:52px}
+.ph span{flex:1}.ph em{display:block;font-style:normal;font-size:14px;color:light-dark(#5a6375,#9aa4b4)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.step{background:var(--card);border-radius:14px;padding:10px 12px;font-size:15px}.step b{display:block;font-size:17px}
+</style>
+<section class="view" id="v-parents"><div class="wrap">
+  <h2 style="font-size:clamp(30px,4vw,44px);font-weight:900">Góc bố mẹ</h2>
+  <p style="max-width:70ch">Bé đã thuộc cờ, nên thử thách ở đây không phải “nhận ra cờ” mà là <b>nghe và nói tiếng Anh về cờ</b>. Dùng thứ bé mê làm “cây cầu”, mỗi tuần bước sang một nhóm từ mới — nhưng luôn quay về cờ và biển báo để giữ hứng thú.</p>
+  <div class="pbox" style="margin-top:16px"><h3>Cây cầu chủ đề (gợi ý mỗi chặng 1–2 tuần)</h3><div class="ladder" id="ladder"></div></div>
+  <div class="pc" id="phr"></div>
+  <div class="pbox" id="pf2g" style="margin-top:18px"><h3>Hướng dẫn học PF2</h3>
+  <p style="margin:0 0 10px">PF2 có 12 unit. Gợi ý: <b>1 unit mỗi tuần</b> (12 tuần), mỗi ngày 10–15 phút. Bé đã xong PF1 và nhạy ngoại ngữ, nên trọng tâm PF2 là <b>nói thành câu hỏi – đáp</b>, không chỉ nói từ.</p>
+  <div class="pc" style="margin-top:0">
+   <div><h3 style="font-size:19px">Lịch 1 tuần cho 1 unit</h3><ol>
+    <li><b>Ngày 1 – Words:</b> mở PF2 Units → unit của tuần → Words. Học 5–7 từ viền xanh, bấm “Your turn” để bé nói lại.</li>
+    <li><b>Ngày 2 – Ask & Answer:</b> bố mẹ hỏi, bé trả lời cả câu. Sau đó đổi vai: bé hỏi, bố mẹ trả lời.</li>
+    <li><b>Ngày 3 – Listen & find + Shapes, numbers & colors:</b> nghe rồi chọn hình; đếm sao trên cờ, tìm hình khối theo unit.</li>
+    <li><b>Ngày 4 – Sight Words:</b> Sight Words → PF2 → bộ cùng số unit. Chơi Read, rồi Find the word.</li>
+    <li><b>Ngày 5 – Truyện:</b> Story Time → truyện của unit (bảng bên dưới). Mỗi trang dừng lại bấm Question.</li>
+    <li><b>Ngày 6 – Build the sentence</b> và dùng mẫu câu ngoài đời (cột “Ở nhà”).</li>
+    <li><b>Ngày 7 – Nghỉ</b> hoặc chơi tự do cờ, biển báo, My Journey.</li></ol></div>
+   <div><h3 style="font-size:19px">Mẹo</h3><ul>
+    <li>Câu giá trị sống ở đầu mỗi unit (We share, We help others…) — dùng lại trong ngày khi bé làm đúng điều đó.</li>
+    <li>Bé không muốn học? Bắt đầu bằng phần cờ / biển báo của unit (tab Shapes, numbers & colors), rồi mới chuyển sang Words.</li>
+    <li>Khi bé chỉ nói 1 từ (“Car!”), bố mẹ nói lại cả câu (“I want a car, please.”) và chờ bé nhắc lại.</li>
+    <li>Bật IPA để bố mẹ đọc đúng trước; khi bé tự chơi có thể tắt cho gọn.</li>
+    <li>Ôn lại unit cũ bằng tab Listen & find — mỗi lần 2–3 câu là đủ.</li></ul></div></div>
+  <h3 style="font-size:19px;margin-top:12px">Cờ là cây cầu, không phải đích đến</h3>
+  <ul><li><b>PF2 Units → Words:</b> từ nào có chấm vàng là có câu nối về cờ/biển báo. Unit 1–4: câu nối đọc tự động. Unit 5–8: chỉ từ trọng tâm đọc tự động, từ mở rộng thành nút “Bonus”. Unit 9–12: tất cả chỉ còn là “Bonus” — phần thưởng khi bé học xong từ.</li>
+  <li><b>Think & Play:</b> 5 trò tư duy (phân loại, quy luật, so sánh, thứ tự, ứng xử). Level 1 dùng cờ/biển báo, level 2 trộn, level 3 là chuyện đời sống. Bé đúng liền 5 câu thì tự lên level.</li>
+  <li><b>World Trip:</b> địa lý nhẹ — bản đồ chỉ có 6 châu lục, 21 nước. Mỗi nước 4 thẻ (công trình, con vật, món ăn, thời tiết) dùng lại mẫu câu PF2 (What do you see? / What do you have?). Có Quiz: “Where does the panda live?”</li></ul>
+  <h3 style="font-size:19px;margin-top:12px">Mẫu câu từng unit (chạm câu tiếng Anh để nghe)</h3>
+  <div class="ladder"><div class="step"><b>Unit 1 · My Class</b><button class="ph" data-p="What is this? It is a flag." style="border:0;min-height:44px;padding:4px 0"><span>“What is this? It is a flag.”</span></button><div>Ở nhà: Chỉ đồ vật trong nhà, lá cờ, biển báo</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên Goes to Class · Sight Words: PF2 U1</div></div><div class="step"><b>Unit 2 · My Body</b><button class="ph" data-p="What are these? They are my eyes." style="border:0;min-height:44px;padding:4px 0"><span>“What are these? They are my eyes.”</span></button><div>Ở nhà: Chạm mắt, tai, tay khi tắm, khi rửa tay</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên and the Five Senses · Sight Words: PF2 U2</div></div><div class="step"><b>Unit 3 · My Family</b><button class="ph" data-p="Who is this? This is my mother." style="border:0;min-height:44px;padding:4px 0"><span>“Who is this? This is my mother.”</span></button><div>Ở nhà: Xem ảnh gia đình, chỉ từng người</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên's Family Day · Sight Words: PF2 U3</div></div><div class="step"><b>Unit 4 · My Toys</b><button class="ph" data-p="What do you want? I want a red block, please." style="border:0;min-height:44px;padding:4px 0"><span>“What do you want? I want a red block, please.”</span></button><div>Ở nhà: Khi bé chọn Lego, đồ chơi — bé phải nói câu mới đưa</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên's Toy Day · Sight Words: PF2 U4</div></div><div class="step"><b>Unit 5 · My Lunch</b><button class="ph" data-p="What do you have? I have an apple." style="border:0;min-height:44px;padding:4px 0"><span>“What do you have? I have an apple.”</span></button><div>Ở nhà: Bữa ăn, hộp cơm, đi chợ</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên's Rainy Picnic · Sight Words: PF2 U5</div></div><div class="step"><b>Unit 6 · My Clothes</b><button class="ph" data-p="Put on your shoes, please." style="border:0;min-height:44px;padding:4px 0"><span>“Put on your shoes, please.”</span></button><div>Ở nhà: Mặc đồ đi học, khi trời mưa</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên's Rainy Picnic · Sight Words: PF2 U6</div></div><div class="step"><b>Unit 7 · Animals</b><button class="ph" data-p="What do you see? I see a bus." style="border:0;min-height:44px;padding:4px 0"><span>“What do you see? I see a bus.”</span></button><div>Ở nhà: Trên đường đi: thấy xe, biển báo, con vật</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên Helps the World · Sight Words: PF2 U7</div></div><div class="step"><b>Unit 8 · My World</b><button class="ph" data-p="How many motorbikes do you see?" style="border:0;min-height:44px;padding:4px 0"><span>“How many motorbikes do you see?”</span></button><div>Ở nhà: Đếm xe máy, đếm sao trên cờ</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên Helps the World · Sight Words: PF2 U8</div></div><div class="step"><b>Unit 9 · My School</b><button class="ph" data-p="What are these? They are crayons." style="border:0;min-height:44px;padding:4px 0"><span>“What are these? They are crayons.”</span></button><div>Ở nhà: Đồ dùng học tập, sách vở</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên Goes to Class · Sight Words: PF2 U9</div></div><div class="step"><b>Unit 10 · My Senses</b><button class="ph" data-p="What do you hear with? I hear with my ears." style="border:0;min-height:44px;padding:4px 0"><span>“What do you hear with? I hear with my ears.”</span></button><div>Ở nhà: Nghe còi xe, ngửi đồ ăn, nếm trái cây</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên and the Five Senses · Sight Words: PF2 U10</div></div><div class="step"><b>Unit 11 · My Family 2</b><button class="ph" data-p="Who is she? She is my grandmother." style="border:0;min-height:44px;padding:4px 0"><span>“Who is she? She is my grandmother.”</span></button><div>Ở nhà: Khi gọi video với ông bà, cô chú</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên's Family Day · Sight Words: PF2 U11</div></div><div class="step"><b>Unit 12 · My Toys 2</b><button class="ph" data-p="What do you have? I have a kite." style="border:0;min-height:44px;padding:4px 0"><span>“What do you have? I have a kite.”</span></button><div>Ở nhà: Ở sân chơi: xích đu, cầu trượt, diều</div><div style="color:var(--blue);font-weight:700;margin-top:4px">Truyện: Kiên's Toy Day · Sight Words: PF2 U12</div></div></div></div>
+  
+  <div class="pc">
+    <div class="pbox"><h3>Cách chơi 10–15 phút mỗi ngày</h3><ol>
+      <li>Ngồi cạnh bé, chơi cùng — máy chỉ là “người đọc”, bố mẹ là người trò chuyện.</li>
+      <li>Câu ngắn, lặp lại nhiều: “Red. Red stripe. A red stripe!”</li>
+      <li>Bé nói 1 từ → bố mẹ nói lại thành câu 3–4 từ (“Japan!” → “Yes, Japan’s flag is white and red.”).</li>
+      <li>Hỏi lựa chọn thay vì câu hỏi mở: “Is it red or blue?”</li>
+      <li>Khi bé ráp Lego / vẽ / nặn đất theo cờ, dùng ngay các câu trong thẻ bên trên.</li>
+      <li>Dừng khi bé còn đang vui; không ép, không sửa phát âm liên tục.</li></ol></div>
+    <div class="pbox"><h3>Nối với giáo trình PF1 bé đã học</h3><p class="hint" style="margin:0 0 6px">Hình emoji: Twemoji (CC-BY 4.0), nhúng sẵn để hiển thị giống nhau trên mọi máy.</p><ul>
+      <li><b>World of Words</b> ôn lại đủ từ PF1 (body, greetings, animals, fruit, daily activities, family, home) và mở rộng thêm: con vật các nước, thời tiết, cảm xúc, nghề nghiệp, xe cộ, “Hello” các nước.</li>
+      <li>Mỗi từ có một “cây cầu” về cờ hoặc biển báo — ví dụ <i>banana → yellow, like the star on Vietnam’s flag</i>, <i>panda → China</i>, <i>doctor → hospital sign</i>.</li>
+      <li><b>Sight Words</b>: 16 bộ câu mẫu (I see a…, I like…, I can…, Where is…?) dùng cờ, biển báo và từ PF1. Bé nghe, nhìn chữ sáng lên theo giọng đọc, rồi tự xếp câu.</li>
+      <li><b>About Me</b>: bé làm “hộ chiếu” giới thiệu bản thân và nghe 10 bạn nhỏ các nước tự giới thiệu, rồi đáp lại.</li></ul></div>
+    <div class="pbox"><h3>Cài đặt</h3>
+      <p style="margin:0 0 8px">Tốc độ đọc:</p><div class="bar" style="justify-content:flex-start" id="rates"></div>
+      <p style="margin:14px 0 8px">Sao bé đã có: <b id="starN2">0</b></p><button class="pill alt" id="reset">Đặt lại sao về 0</button>
+      <p class="hint" style="margin-top:14px">Giọng đọc dùng giọng tiếng Anh có sẵn trên máy (iPad/điện thoại/máy tính). Nếu không nghe tiếng, kiểm tra nút gạt im lặng và âm lượng.</p></div>
+  </div>
+</div></section>
+
+<style>
+.cap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);background:var(--asph);color:#fff;padding:10px 20px;border-radius:18px;font-weight:700;font-size:19px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.cap.on{opacity:1}.cap .ipa{color:#ffd76a;font-size:16px}
+.party{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.party i{position:absolute;top:-40px;width:34px;height:24px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<button class="hud" id="hud"></button><div class="cap" id="cap"></div><div class="party" id="party"></div>
+
+<script src="flags.js"></script>
+<script src="ipa.js"></script>
+<script src="emoji.js"></script>
+<script src="vi_s.js"></script>
+<script src="vi.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const TWE=window.TWE||{},twu={};const twURL=e=>twu[e]||(twu[e]=TWE[e]?URL.createObjectURL(new Blob([TWE[e]],{type:'image/svg+xml'})):null);
+const twKeys=Object.keys(TWE).sort((a,b)=>b.length-a.length);const twRe=twKeys.length?new RegExp(twKeys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu'):null;
+function twParse(root){if(!twRe||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||(p.closest&&p.closest('svg,script,style,textarea,option')))return 2;twRe.lastIndex=0;return twRe.test(n.nodeValue)?1:2}});const list=[];while(w.nextNode())list.push(w.currentNode);
+  for(const n of list){const t=n.nodeValue,f=document.createDocumentFragment();let i=0;twRe.lastIndex=0;let m;while((m=twRe.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const im=document.createElement('img');im.className='tw';im.alt=m[0];im.src=twURL(m[0]);im.draggable=false;f.appendChild(im);i=m.index+m[0].length}if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));if(n.parentNode)n.parentNode.replaceChild(f,n)}}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)twParse(n);else if(n.nodeType===3&&n.parentNode)twParse(n.parentNode)}}).observe(document.body,{childList:true,subtree:true});
+window.TWSVG=(str,sz)=>{if(!twRe)return null;twRe.lastIndex=0;const ems=String(str).match(twRe)||[];if(!ems.length)return null;const n=ems.length,w=sz*(n>1?.85:1);return ems.map((e,i)=>`<image href="${twURL(e)}" x="${-n*w/2+i*w}" y="${-w/2}" width="${w}" height="${w}"/>`).join('')};
+const F=window.FLAGS||{},NM=window.NAMES||{};
+const disp=c=>(NM[c]||c).replace(/^the /,'');
+const urls={};const furl=c=>urls[c]||(urls[c]=URL.createObjectURL(new Blob([F[c][1]],{type:'image/svg+xml'})));
+const SQF={ch:1,va:1};const fimg=c=>`<img class="fl${SQF[c]?' sq':''}" src="${furl(c)}" alt="${disp(c)}" loading="lazy">`;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('fs-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fs-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- voice ---------- */
+let voice=null,rate=store.get('rate',0.85);
+const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Ava/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
+let capT;
+const ipaW=w=>{let k=w.toLowerCase().replace(/’/g,"'").replace(/^[^a-zà-ỹ']+|[^a-zà-ỹ']+$/g,'').replace(/^'+|'+$/g,'');if(!k)return '';const I=window.IPA||{};if(I[k])return I[k];if(k.includes('-')){const p=k.split('-').map(x=>I[x]);return p.every(Boolean)?p.join('-'):null}if(k.endsWith("'s")&&I[k.slice(0,-2)])return I[k.slice(0,-2)]+'z';if(k.endsWith('s')){const b=I[k.slice(0,-1)]||I[k.slice(0,-2)];if(b)return b+(/[ptkfθ]$/.test(b)?'s':/[sʃz]$/.test(b)?'ɪz':'z')}return null};
+const ipaOf=t=>{const p=String(t).split(/\s+/).map(ipaW).filter(x=>x!=='');if(!p.length||p.every(x=>x==null))return '';return '/'+p.map(x=>x==null?'…':x).join(' ')+'/'};
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ipaOn=store.get('ipa',true);const setIpa=()=>{document.body.classList.toggle('noipa',!ipaOn);$('#ipaBtn').setAttribute('aria-pressed',ipaOn)};setIpa();
+$('#ipaBtn').onclick=()=>{ipaOn=!ipaOn;store.set('ipa',ipaOn);setIpa()};
+let viOn=store.get('vi',false);const setVi=()=>{document.body.classList.toggle('novi',!viOn);$('#viBtn').setAttribute('aria-pressed',viOn)};setVi();
+$('#viBtn').onclick=()=>{viOn=!viOn;store.set('vi',viOn);setVi()};
+const viW=w=>(window.viWord&&window.viWord(w))||'',viL=t=>(window.viLine&&window.viLine(t))||'';
+function cap(t){const c=$('#cap');c.innerHTML=escH(t)+`<small class="ipa">${escH(ipaOf(t))}</small>`;c.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>c.classList.remove('on'),Math.max(ipaOn?4000:2600,t.length*(ipaOn?120:90)))}
+const mkU=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.08;return u};
+function say(t){cap(t);try{speechSynthesis.cancel();speechSynthesis.speak(mkU(t))}catch(e){}}
+function sayL(t,lang){try{const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase().slice(0,2)));if(!v)return false;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=Math.min(rate,.85);speechSynthesis.speak(u);return true}catch(e){return false}}
+
+/* ---------- stars ---------- */
+let stars=store.get('stars',0);
+const showStars=()=>{$('#starN').textContent=stars;$('#starN2').textContent=stars};
+function win(n=1){if(window.ONWIN)window.ONWIN(n);stars+=n;store.set('stars',stars);showStars();const s=$('#stars');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump');if(stars%10===0)party()}
+function party(){const p=$('#party'),cs=['vn','jp','br','fr','ca','kr','gb','us','ch','se','in','au'];p.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.6}s;background:center/cover url(${furl(rnd(cs))})"></i>`).join('');setTimeout(()=>p.innerHTML='',2600)}
+
+/* ---------- colours, flag facts ---------- */
+const COL={red:'#d62828',white:'#ffffff',blue:'#1d4fa8','light blue':'#74b7e8',green:'#1f8a4c',yellow:'#ffcc1a',orange:'#f28c28',black:'#1d1d1d'};
+const D={vn:['red yellow','It has one yellow star.','star'],jp:['white red','It has a red circle.','circle'],cn:['red yellow','It has five yellow stars.','star'],kr:['white red blue black','It has a red and blue circle.','circle'],th:['red white blue','It has five stripes.','stripes'],la:['red blue white','It has a white circle.','circle'],kh:['blue red white','It has a white temple.','temple'],my:['red white blue yellow','It has a yellow moon and a yellow star.','moon star stripes'],sg:['red white','It has a white moon and five white stars.','moon star'],id:['red white','It has two stripes. Red on top, white on the bottom.','stripes'],ph:['blue red white yellow','It has a yellow sun and three yellow stars.','sun star triangle'],in:['orange white green blue','It has a blue wheel.','wheel stripes'],bd:['green red','It has a red circle.','circle'],np:['red blue white','It is not a rectangle! It has a moon and a sun.','moon sun triangle'],bt:['yellow orange white','It has a white dragon.','dragon'],pk:['green white','It has a white moon and a white star.','moon star'],tr:['red white','It has a white moon and a white star.','moon star'],sa:['green white','It has a white sword.','sword'],ae:['green white black red','It has four colors.','stripes'],il:['white blue','It has a blue star.','star stripes'],lb:['red white green','It has a green tree.','tree stripes'],cy:['white orange green','It has a map of the island!','map'],ge:['white red','It has five red crosses.','cross'],
+us:['red white blue','It has fifty stars and thirteen stripes.','star stripes'],ca:['red white','It has a red leaf.','leaf'],mx:['green white red','It has an eagle and a snake.','eagle'],br:['green yellow blue white','It has a blue circle with twenty-seven stars.','circle star'],ar:['light blue white yellow','It has a yellow sun.','sun stripes'],uy:['white blue yellow','It has a yellow sun and blue stripes.','sun stripes'],cl:['blue white red','It has one white star.','star'],co:['yellow blue red','It has three stripes. Yellow is the big one!','stripes'],pe:['red white','It has three stripes.','stripes'],cu:['blue white red','It has a red triangle and a white star.','triangle star stripes'],jm:['green yellow black','It has a big yellow X.','cross'],ve:['yellow blue red white','It has eight white stars.','star stripes'],pa:['white red blue','It has two stars, one blue and one red.','star'],bs:['light blue yellow black','It has a black triangle.','triangle stripes'],
+gb:['red white blue','It has red and white crosses.','cross'],'gb-eng':['white red','It has a red cross.','cross'],'gb-sct':['blue white','It has a white X.','cross'],'gb-wls':['white green red','It has a red dragon!','dragon'],fr:['blue white red','Three stripes. Blue, white, red.','stripes'],de:['black red yellow','Three stripes. Black, red, yellow.','stripes'],it:['green white red','Three stripes. Green, white, red.','stripes'],nl:['red white blue','Three stripes. Red, white, blue.','stripes'],be:['black yellow red','Three stripes. Black, yellow, red.','stripes'],ch:['red white','It is a square! It has a white cross.','cross square'],se:['blue yellow','It has a yellow cross.','cross'],no:['red white blue','It has a blue cross.','cross'],dk:['red white','It has a white cross.','cross'],fi:['white blue','It has a blue cross.','cross'],is:['blue white red','It has a red cross.','cross'],gr:['blue white','It has a white cross and nine stripes.','cross stripes'],ie:['green white orange','Three stripes. Green, white, orange.','stripes'],at:['red white','Three stripes. Red, white, red.','stripes'],pl:['white red','Two stripes. White on top, red on the bottom.','stripes'],ua:['blue yellow','Two stripes. Blue like the sky, yellow like the fields.','stripes'],ru:['white blue red','Three stripes. White, blue, red.','stripes'],hu:['red white green','Three stripes. Red, white, green.','stripes'],ro:['blue yellow red','Three stripes. Blue, yellow, red.','stripes'],ee:['blue black white','Three stripes. Blue, black, white.','stripes'],cz:['white red blue','It has a blue triangle.','triangle'],al:['red black','It has a black eagle with two heads!','eagle'],mk:['red yellow','It has a big yellow sun.','sun'],
+eg:['red white black yellow','It has a golden eagle.','eagle stripes'],ma:['red green','It has a green star.','star'],dz:['green white red','It has a red moon and a red star.','moon star'],ng:['green white','Three stripes. Green, white, green.','stripes'],gh:['red yellow green black','It has a black star.','star stripes'],ke:['black red green white','It has a shield.','shield stripes'],za:['red blue green black yellow white','It has six colors!','triangle'],et:['green yellow red blue','It has a yellow star in a blue circle.','star circle stripes'],so:['light blue white','It has a white star.','star'],cd:['light blue red yellow','It has a yellow star.','star'],cm:['green red yellow','It has a yellow star.','star stripes'],sn:['green yellow red','It has a green star.','star stripes'],ci:['orange white green','Three stripes. Orange, white, green.','stripes'],ug:['black yellow red white','It has a bird. It is a crane.','bird stripes'],rw:['blue yellow green','It has a yellow sun.','sun'],
+au:['blue red white','It has six white stars.','star cross'],nz:['blue red white','It has four red stars.','star cross'],pg:['red black yellow white','It has a yellow bird and five white stars.','bird star triangle'],ki:['red blue white yellow','It has a bird and a sun.','bird sun']};
+const CONT={as:'Asia',eu:'Europe',af:'Africa',na:'North America',sa:'South America',oc:'Oceania'};
+const cols=c=>{if(!D[c])return[];const w=D[c][0].split(' '),o=[];for(let i=0;i<w.length;i++){if(w[i]==='light'){o.push('light blue');i++}else o.push(w[i])}return o};
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const flagLine=c=>{const n=NM[c]||c;let t=`This is the flag of ${n}.`;if(D[c])t+=` It is ${andList(cols(c))}. ${D[c][1]}`;else t+=` ${disp(c)} is in ${CONT[F[c][0]]}.`;return t};
+
+/* ---------- small icons ---------- */
+const IC={star:'<path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/>',circle:'<circle cx="12" cy="12" r="9"/>',moon:'<path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z"/>',sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3" stroke="currentColor" stroke-width="2"/>',cross:'<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>',triangle:'<path d="M12 3 22 21H2z"/>',stripes:'<path d="M2 4h20v4H2zM2 10h20v4H2zM2 16h20v4H2z"/>',square:'<rect x="3" y="3" width="18" height="18"/>',octagon:'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/>',rectangle:'<rect x="2" y="6" width="20" height="12"/>'};
+const icon=(k,s=26)=>IC[k]?`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" style="color:var(--blue)">${IC[k]}</svg>`:'';
+const WORD={star:'star',circle:'circle',moon:'moon',sun:'sun',cross:'cross',triangle:'triangle',stripes:'stripes',leaf:'leaf',eagle:'eagle',dragon:'dragon',bird:'bird',tree:'tree',map:'map',wheel:'wheel',sword:'sword',shield:'shield',temple:'temple',square:'square',octagon:'octagon',rectangle:'rectangle'};
+
+/* ---------- road signs (drawn) ---------- */
+const B='#1f5fbf',R='#d62828';
+const oct=r=>Array.from({length:8},(_,k)=>{const a=(22.5+45*k)*Math.PI/180;return(50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1)}).join(' ');
+const warn=inner=>`<polygon points="50,5 97,90 3,90" fill="${R}" stroke-linejoin="round"/><polygon points="50,20 84,82 16,82" fill="#fff"/>${inner}`;
+const blueC=inner=>`<circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="45" fill="${B}"/>${inner}`;
+const blueS=inner=>`<rect x="3" y="3" width="94" height="94" rx="10" fill="#fff"/><rect x="7" y="7" width="86" height="86" rx="7" fill="${B}"/>${inner}`;
+const ban=inner=>`<circle cx="50" cy="50" r="48" fill="${R}"/><circle cx="50" cy="50" r="38" fill="#fff"/>${inner}`;
+const slash=`<line x1="23" y1="23" x2="77" y2="77" stroke="${R}" stroke-width="9"/>`;
+const light=on=>`<rect x="26" y="2" width="48" height="96" rx="12" fill="#22262d"/>${['#e63232','#ffc928','#2ecc5a'].map((c,i)=>`<circle cx="50" cy="${19+i*31}" r="12" fill="${i===on?c:'#454b55'}"/>`).join('')}`;
+const fig=(x,s=1)=>`<g transform="translate(${x} 0) scale(${s})" stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="0" cy="44" r="5" fill="#111" stroke="none"/><path d="M0 51 -3 64M-1 55 7 60M-1 55-8 60M-3 64 4 75M-3 64-10 75"/></g>`;
+const turnArrow=`<path d="M60 80V52q0-12-12-12H38" stroke="#fff" stroke-width="10" fill="none"/><polygon points="20,40 40,24 40,56" fill="#fff"/>`;
+const SG=[
+{id:'stop',n:'Stop',s:'Stop sign! Stop the car. It is red. It has eight sides.',c:'red white',sh:'octagon',d:`<polygon points="${oct(48)}" fill="#fff"/><polygon points="${oct(44)}" fill="${R}"/><text x="50" y="59" font-size="25" font-weight="900" fill="#fff" text-anchor="middle" font-family="Overpass,Arial">STOP</text>`},
+{id:'red',n:'Red light',s:'Red light. Stop!',c:'red',sh:'rectangle',d:light(0)},
+{id:'yellow',n:'Yellow light',s:'Yellow light. Slow down.',c:'yellow',sh:'rectangle',d:light(1)},
+{id:'green',n:'Green light',s:'Green light. Go!',c:'green',sh:'rectangle',d:light(2)},
+{id:'yield',n:'Give way',s:'Give way. Slow down and look.',c:'red white',sh:'triangle',d:`<polygon points="3,10 97,10 50,94" fill="${R}"/><polygon points="19,19 81,19 50,76" fill="#fff"/>`},
+{id:'noentry',n:'No entry',s:'No entry. Do not go in!',c:'red white',sh:'circle',d:`<circle cx="50" cy="50" r="48" fill="${R}"/><rect x="17" y="41" width="66" height="18" fill="#fff"/>`},
+{id:'speed',n:'Speed limit',s:'Speed limit fifty. Not faster than fifty!',c:'red white black',sh:'circle',d:ban(`<text x="50" y="63" font-size="38" font-weight="900" text-anchor="middle" font-family="Overpass,Arial" fill="#111">50</text>`)},
+{id:'walk',n:'Crosswalk',s:'Crosswalk. People walk here.',c:'blue white black',sh:'square',d:blueS(`<polygon points="50,14 88,84 12,84" fill="#fff"/>${fig(50)}<path d="M24 80h52" stroke="#111" stroke-width="4" stroke-dasharray="6 4"/>`)},
+{id:'kids',n:'Children',s:'Watch out! Children are crossing.',c:'red white black',sh:'triangle',d:warn(fig(42,.9)+fig(58,.75).replace('translate(58 0)','translate(58 18)'))},
+{id:'train',n:'Train',s:'Watch out! A train is coming. Choo choo!',c:'red white black',sh:'triangle',d:warn(`<rect x="30" y="52" width="38" height="16" fill="#111"/><rect x="34" y="42" width="7" height="10" fill="#111"/><rect x="54" y="40" width="14" height="12" fill="#111"/><circle cx="37" cy="72" r="5" fill="#111"/><circle cx="61" cy="72" r="5" fill="#111"/>`)},
+{id:'left',n:'Turn left',s:'Turn left.',c:'blue white',sh:'circle',d:blueC(turnArrow)},
+{id:'right',n:'Turn right',s:'Turn right.',c:'blue white',sh:'circle',d:blueC(`<g transform="translate(100 0) scale(-1 1)">${turnArrow}</g>`)},
+{id:'ahead',n:'Go straight',s:'Go straight.',c:'blue white',sh:'circle',d:blueC(`<path d="M50 82V38" stroke="#fff" stroke-width="11"/><polygon points="50,16 31,40 69,40" fill="#fff"/>`)},
+{id:'round',n:'Roundabout',s:'Roundabout. Go round and round.',c:'blue white',sh:'circle',d:blueC(`<circle cx="50" cy="50" r="22" stroke="#fff" stroke-width="8" fill="none"/>${[0,120,240].map(a=>`<polygon transform="rotate(${a} 50 50)" points="38,28 54,17 54,39" fill="#fff"/>`).join('')}`)},
+{id:'nouturn',n:'No U-turn',s:'No U-turn. Do not turn back.',c:'red white black',sh:'circle',d:ban(`<path d="M40 76V45q0-14 12-14t12 14v12" stroke="#111" stroke-width="8" fill="none"/><polygon points="53,55 75,55 64,72" fill="#111"/>${slash}`)},
+{id:'nopark',n:'No parking',s:'No parking. Do not park here.',c:'red blue',sh:'circle',d:`<circle cx="50" cy="50" r="48" fill="${R}"/><circle cx="50" cy="50" r="39" fill="${B}"/>${slash}`},
+{id:'park',n:'Parking',s:'Parking. You can park here.',c:'blue white',sh:'square',d:blueS(`<text x="50" y="78" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="Overpass,Arial">P</text>`)},
+{id:'bus',n:'Bus stop',s:'Bus stop. Wait for the bus here.',c:'blue white',sh:'square',d:blueS(`<rect x="22" y="26" width="56" height="44" rx="8" fill="#fff"/><rect x="28" y="32" width="20" height="14" fill="${B}"/><rect x="52" y="32" width="20" height="14" fill="${B}"/><circle cx="34" cy="72" r="6" fill="#111"/><circle cx="66" cy="72" r="6" fill="#111"/>`)},
+{id:'bike',n:'Bicycles',s:'Bicycles. Bikes go here.',c:'blue white',sh:'circle',d:blueC(`<g stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"><circle cx="31" cy="60" r="12"/><circle cx="69" cy="60" r="12"/><path d="M31 60 45 42h17L69 60M45 42l-4-8h8M45 42l9 18 8-18M62 42l-2-8h-6"/></g>`)},
+{id:'hosp',n:'Hospital',s:'Hospital. Doctors help people here.',c:'blue white',sh:'square',d:blueS(`<text x="50" y="76" font-size="66" font-weight="900" fill="#fff" text-anchor="middle" font-family="Overpass,Arial">H</text>`)},
+{id:'horn',n:'No honking',s:'No honking. Be quiet. Shh!',c:'red white black',sh:'circle',d:ban(`<polygon points="28,44 42,44 66,30 66,70 42,56 28,56" fill="#111"/>${slash}`)}];
+const sv=(d,s='')=>`<svg viewBox="0 0 100 100" ${s}>${d}</svg>`;
+const sgn=id=>SG.find(x=>x.id===id);
+
+/* ---------- routing ---------- */
+const TT={home:'Flags and Signs',flags:'Flag World',signs:'Sign Street',find:'Find it!',paint:'Paint a Flag',light:'Red Light, Green Light',parents:'Góc bố mẹ',topics:'World of Words',sight:'Sight Words',me:'About Me',journey:'My Journey',pf2:'PF2 Units',think:'Think & Play',world:'World Trip',story:'Story Time',hunt:'Picture Hunt'};
+function go(v){if(!TT[v])v='home';closeCard();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('#ttl').textContent=TT[v];window.scrollTo(0,0);if(v==='find'&&!qcur)nextQ();if(v==='light')lightStart();if(window.ONVIEW)window.ONVIEW(v)}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('#homeBtn').onclick=()=>{location.hash='';go('home')};
+
+/* ---------- home ---------- */
+const TI=[
+{v:'journey',n:'My Journey',s:'Hành trình: bé đi qua từng chặng',say:'Let\'s go on a journey!',p:'<div id="jtile" style="width:120px"></div>',bg:'#cfe9ff'},
+{v:'story',n:'Story Time',s:'Truyện: Kiên và rồng con lạc đường',say:'Story time!',p:'<div style="font-size:70px">🐉📖</div>',bg:'#e3f5d8'},
+{v:'hunt',n:'Picture Hunt',s:'Một bức tranh — tìm con vật, cử chỉ',say:'Picture hunt!',p:'<div style="font-size:56px;line-height:1.1;text-align:center">🔎🐒<br>🦆🐘</div>',bg:'#fde9f3'},
+{v:'flags',n:'Flags',s:'Cờ các nước — tên, màu, hình',say:'Flags of the world!',p:`<div class="trio">${['vn','jp','br'].map(fimg).join('')}</div>`,bg:'#d8e6fb'},
+{v:'signs',n:'Signs',s:'Biển báo — stop, go, turn left',say:'Road signs!',p:`<div style="display:flex;gap:10px">${sv(sgn('stop').d,'width=100')}${sv(sgn('left').d,'width=100')}</div>`,bg:'#e6ecf2'},
+{v:'find',n:'Find it!',s:'Nghe và tìm — luyện nghe',say:'Find it! Listen and tap.',p:`<div style="display:grid;grid-template-columns:repeat(2,58px);gap:8px">${['ca','se','kr','gb-wls'].map(fimg).join('')}</div>`,bg:'#fff0c2'},
+{v:'paint',n:'Paint a Flag',s:'Tô cờ — học màu sắc',say:'Paint a flag!',p:`<svg width="150" viewBox="0 0 300 200"><rect width="100" height="200" fill="#1d4fa8"/><rect x="100" width="100" height="200" fill="#fff"/><rect x="200" width="100" height="200" fill="#d62828"/></svg>`,bg:'#f1e6fb'},
+{v:'light',n:'Traffic Light',s:'Trò chơi đèn giao thông',say:'Red light, green light!',p:sv(light(2),'width=120'),bg:'#dff3e6'},
+{v:'pf2',n:'PF2 Units',s:'12 unit theo giáo trình PF2: từ, mẫu câu, số, màu',say:'P F two! Twelve units!',p:'<div style="font:900 46px/1 Overpass,sans-serif;color:#1f5fbf;text-align:center">PF2<div style="font-size:40px;margin-top:6px">✂️🧸🥪👕</div></div>',bg:'#e2f6f3'},
+{v:'think',n:'Think & Play',s:'Tư duy: phân loại, quy luật, so sánh, thứ tự, ứng xử',say:'Think and play!',p:'<div style="font-size:50px;line-height:1.15;text-align:center">🔴⚪🔴❓<br>🍎🍌🍎❓</div>',bg:'#e8f0ff'},
+{v:'world',n:'World Trip',s:'Địa lý nhẹ: châu lục, công trình, con vật, món ăn',say:'World trip!',p:'<div style="font-size:54px;line-height:1.15;text-align:center">🗺️🗽<br>🐼🍕</div>',bg:'#dff3e6'},
+{v:'topics',n:'World of Words',s:'Body, fruit, animals, family, jobs… nối với cờ',say:'World of words!',p:'<div style="font-size:56px;line-height:1.1;text-align:center">🐼🍌<br>👀🚌</div>',bg:'#ffe3d6'},
+{v:'sight',n:'Sight Words',s:'Đọc câu ngắn: I see a… / I like…',say:'Sight words! I can read!',p:'<div style="font:900 40px/1.2 Overpass,sans-serif;color:#1f5fbf;text-align:center">I see<br>a star.</div>',bg:'#dff0ff'},
+{v:'me',n:'About Me',s:'Giới thiệu bản thân, kết bạn',say:'About me! Hello, my name is Kien.',p:`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:72px">🧒</span><div style="width:90px">${fimg('vn')}</div></div>`,bg:'#fff0c2'},
+{v:'parents',n:'Góc bố mẹ',s:'Cách chơi cùng bé, câu nói mẫu',say:'',p:`<svg width="110" viewBox="0 0 24 24" fill="${B}"><path d="M4 4h16v11H8l-4 4z"/><path d="M8 8h8M8 11h5" stroke="#fff" stroke-width="1.6"/></svg>`,bg:'#e6ecf2'}];
+$('#tiles').innerHTML=TI.map(t=>`<button class="tile" data-v="${t.v}"><div class="pic" style="background:${t.bg}">${t.p}</div><div><b>${t.n}</b><small>${t.s}</small></div></button>`).join('');
+$('#tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const t=TI.find(x=>x.v===b.dataset.v);if(t.say)say(t.say);location.hash=t.v};
+$('#fsBtn').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('#hello').onclick=()=>say('Hello, Kien! Let\'s play!');
+
+/* ---------- flag world ---------- */
+let cont='as';
+const drawFlags=()=>{$('#ctabs').innerHTML=Object.entries(CONT).map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===cont}">${n}</button>`).join('');
+  $('#fgrid').innerHTML=Object.keys(F).filter(c=>F[c][0]===cont).sort((a,b)=>disp(a).localeCompare(disp(b))).map(c=>`<button data-f="${c}">${fimg(c)}<span>${disp(c)}</span><small class="vi">${escH(viW(NM[c]||c))}</small></button>`).join('')};
+$('#ctabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cont=b.dataset.c;say(CONT[cont]);drawFlags()};
+$('#fgrid').onclick=e=>{const b=e.target.closest('button');if(b)openCard({kind:'f',id:b.dataset.f})};
+$('#sgrid').innerHTML=SG.map(s=>`<button data-s="${s.id}">${sv(s.d)}<span>${s.n}</span><small class="vi">${escH(viW(s.n))}</small></button>`).join('');
+$('#sgrid').onclick=e=>{const b=e.target.closest('button');if(b)openCard({kind:'s',id:b.dataset.s})};
+
+/* ---------- detail card ---------- */
+let cur=null;
+function openCard(o){cur=o;let big,name,line,cl,tags;
+  if(o.kind==='f'){big=`<img class="fl${SQF[o.id]?' sq':''}" src="${furl(o.id)}" alt="">`;name=disp(o.id);line=flagLine(o.id);cl=cols(o.id);tags=D[o.id]?D[o.id][2].split(' '):[]}
+  else if(o.kind==='w'){big=o.html||pic(o.pic);name=o.word;line=o.line;cl=o.cols||[];tags=[]}
+  else{const s=sgn(o.id);big=sv(s.d);name=s.n;line=s.s;cl=s.c.split(' ');tags=[s.sh]}
+  const echo=o.kind==='f'?(NM[o.id]||'').replace(/^the /,''):o.kind==='w'?(o.echo||o.word):name;
+  $('#card').innerHTML=`<div class="big" id="cbig">${big}</div><h3>${name}</h3><div class="ipa ipaw">${escH(ipaOf(o.kind==='f'?(NM[o.id]||name):name))}</div><div class="vi viw">${escH(o.vi!=null?o.vi:viW(o.kind==='f'?(NM[o.id]||name):name))}</div><p class="cline">${escH(line)}<small class="ipa">${escH(ipaOf(line))}</small><small class="vi">${escH(o.viline!=null?o.viline:viL(line))}</small></p>${o.extra||''}
+   <div class="chips">${cl.map(c=>`<button class="chip" data-say="${c}"><span class="dot" style="background:${COL[c]}"></span>${c}</button>`).join('')}${tags.filter(t=>WORD[t]).map(t=>`<button class="chip" data-say="${WORD[t]}">${icon(t)}${WORD[t]}</button>`).join('')}</div>
+   <div class="acts"><button class="act" id="cagain">${icon('sun',28).replace(IC.sun,'<path d="M4 9v6h4l5 4V5L8 9zm12 3a4 4 0 0 0-2-3.5v7A4 4 0 0 0 16 12z"/>')}Listen</button>
+   <button class="act main" id="cturn"><svg width="28" height="28" viewBox="0 0 24 24" fill="#2b2200"><path d="M4 4h16v11H9l-5 4z"/></svg>Your turn</button>
+   <button class="act" id="cclose"><svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M5 5l14 14M19 5 5 19"/></svg>Close</button></div>
+   <div class="turn" id="turn"><div class="say">${echo}</div><button class="good" id="cgood"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffc928">${IC.star}</svg>Kiên nói được rồi!</button></div>`;
+  $('#modal').classList.add('on');say(line);if(o.after)o.after();
+  $('#cbig').onclick=()=>say(line);$('#cagain').onclick=()=>say(line);$('#cclose').onclick=closeCard;
+  $('#cturn').onclick=()=>{say(`Your turn! Say: ${echo}.`);$('#turn').classList.add('on')};
+  $('#cgood').onclick=()=>{win();say(rnd(['Great job!','Wow! You said it!','Super! High five!','Excellent!']));$('#turn').classList.remove('on')};
+  $('#card').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say[0].toUpperCase()+b.dataset.say.slice(1)+'!'))}
+function closeCard(){$('#modal').classList.remove('on');cur=null}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeCard()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+
+/* ---------- Find it! quiz ---------- */
+const CUR=Object.keys(D);
+const QTAG={star:'a star',moon:'a moon',sun:'a sun',circle:'a circle',cross:'a cross',dragon:'a dragon',eagle:'an eagle',leaf:'a leaf',bird:'a bird',tree:'a tree'};
+const SIM={sun:['circle','wheel'],circle:['sun','wheel','moon'],bird:['eagle'],eagle:['bird']};
+const COUNT={vn:['star',1],cn:['star',5],sg:['star',5],ph:['star',3],au:['star',6],nz:['star',4],ve:['star',8],pa:['star',2],pg:['star',5],cl:['star',1],ge:['cross',5],cu:['star',1]};
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine'];
+let qcur=null,tries=0;
+const tagsOf=c=>D[c]?D[c][2].split(' '):[];
+function mkQ(){const t=rnd(['country','country','country','shape','shape','color','sign','sign','count']);
+  if(t==='country'){const a=rnd(Object.keys(F)),pool=Object.keys(F).filter(c=>c!==a&&F[c][0]===F[a][0]);return{t,a,o:shuf([a,...shuf(pool).slice(0,3)]),q:`Where is ${NM[a]}?`,ok:`Yes! That's ${NM[a]}!`}}
+  if(t==='shape'){const k=rnd(Object.keys(QTAG)),has=CUR.filter(c=>tagsOf(c).includes(k)),bad=[k,...(SIM[k]||[])],no=CUR.filter(c=>!tagsOf(c).some(x=>bad.includes(x)));const a=rnd(has);return{t,a,o:shuf([a,...shuf(no).slice(0,3)]),q:`Find the flag with ${QTAG[k]}.`,ok:`Yes! ${disp(a)} has ${QTAG[k]}!`}}
+  if(t==='color'){const k=rnd(['red','blue','green','yellow','black','orange','white']),has=CUR.filter(c=>cols(c).includes(k)),no=CUR.filter(c=>!cols(c).includes(k)&&!(k==='blue'&&cols(c).includes('light blue')));const a=rnd(has);return{t,a,o:shuf([a,...shuf(no).slice(0,3)]),q:`Find the flag with ${k}.`,ok:`Yes! ${disp(a)} has ${k}!`}}
+  if(t==='sign'){const s=rnd(SG);const o=shuf([s,...shuf(SG.filter(x=>x.id!==s.id&&x.n!==s.n)).slice(0,3)]);return{t,a:s.id,o:o.map(x=>x.id),q:`Find: ${s.n}!`,ok:s.s}}
+  const a=rnd(Object.keys(COUNT)),[w,n]=COUNT[a],nums=shuf([1,2,3,4,5,6,7,8].filter(x=>x!==n)).slice(0,2);
+  return{t,a:n,show:a,o:shuf([n,...nums]),q:`How many ${w}s?`,ok:`${NUM[n][0].toUpperCase()+NUM[n].slice(1)}! ${Array.from({length:n},(_,i)=>NUM[i+1]).join(', ')}. ${NUM[n]} ${w}${n>1?'s':''}!`}}
+function nextQ(){qcur=mkQ();tries=0;const q=qcur;
+  const opt=x=>q.t==='sign'?sv(sgn(x).d):q.t==='count'?x:fimg(x);
+  $('#quiz').innerHTML=`<button class="q" id="qq">${q.q}</button>${q.show?`<div class="qshow">${fimg(q.show)}</div>`:''}
+   <div class="opts" style="${q.t==='count'?'grid-template-columns:repeat(3,minmax(0,1fr))':''}">${q.o.map(x=>`<button class="opt" data-x="${x}">${opt(x)}</button>`).join('')}</div>
+   <div class="bar"><button class="pill alt" id="qhear">Listen again</button><button class="pill" id="qnext">Next</button></div>`;
+  say(q.q);$('#qq').onclick=$('#qhear').onclick=()=>say(q.q);$('#qnext').onclick=nextQ;
+  $('#quiz .opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('no'))return;const x=b.dataset.x;
+    if(String(x)===String(q.a)){b.classList.add('yes');say(q.ok);if(tries===0)win();setTimeout(nextQ,Math.max(2600,q.ok.length*85))}
+    else{tries++;b.classList.add('no');const nm=q.t==='sign'?sgn(x).n:q.t==='count'?NUM[x]:NM[x];say(q.t==='count'?`Not ${nm}. Let's count again!`:`Oops! That's ${nm}. Try again!`)}}}
+
+/* ---------- Paint a flag ---------- */
+const TPL={h3:'3 sọc ngang',v3:'3 sọc dọc',h2:'2 sọc ngang'};
+const M=[['v3','blue white red','fr'],['v3','green white red','it','Mexico has these colors too, with an eagle!'],['v3','green white orange','ie'],['v3','black yellow red','be'],['v3','blue yellow red','ro','Chad looks the same!'],['v3','orange white green','ci'],['v3','green yellow red','ml'],['v3','red yellow green','gn'],['v3','green white green','ng'],['v3','red white red','pe','Canada has a red leaf in the middle!'],
+['h3','black red yellow','de'],['h3','white blue red','ru'],['h3','red white blue','nl'],['h3','red white red','at'],['h3','red white green','hu'],['h3','white green red','bg'],['h3','blue black white','ee'],['h3','yellow green red','lt'],['h3','red white black','ye','Egypt has an eagle in the middle!'],['h3','green white blue','sl'],['h3','green yellow blue','ga'],['h3','red blue orange','am'],['h3','yellow blue red','co'],['h3','red yellow green','bo'],['h3','orange white green','in','India has a blue wheel in the middle!'],['h3','green white red','ir'],['h3','red white lightblue','lu'],['h3','lightblue white lightblue','ar','Argentina has a yellow sun in the middle!'],['h3','blue white blue','ni'],
+['h2','red white','id','Monaco looks the same!'],['h2','white red','pl'],['h2','blue yellow','ua']];
+const PK=['red','white','blue','light blue','green','yellow','orange','black'];
+let tpl='v3',pcol='red',paint=[],chal=null;
+const ck=c=>c.replace('light blue','lightblue');
+function drawCanvas(){const n=+tpl[1],h=tpl[0]==='h';$('#canvas').innerHTML=Array.from({length:n},(_,i)=>`<rect data-i="${i}" x="${h?0:i*300/n}" y="${h?i*200/n:0}" width="${h?300:300/n}" height="${h?200/n:200}" fill="${paint[i]?COL[paint[i]]:'#fff'}"/>`).join('')}
+function setTpl(t){tpl=t;paint=[];$('#pres').innerHTML='';$('#ptpl').innerHTML=Object.entries(TPL).map(([k,v])=>`<button class="pill ${k===tpl?'':'alt'}" data-t="${k}">${v}</button>`).join('');drawCanvas()}
+$('#ptpl').onclick=e=>{const b=e.target.closest('button');if(b){chal=null;setTpl(b.dataset.t)}};
+$('#pal').innerHTML=PK.map(c=>`<button data-c="${c}" aria-label="${c}" aria-pressed="${c===pcol}" style="background:${COL[c]}"></button>`).join('');
+$('#pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pcol=b.dataset.c;$('#pal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));say(pcol[0].toUpperCase()+pcol.slice(1)+'!')};
+$('#canvas').onclick=e=>{const r=e.target.closest('rect');if(!r)return;paint[+r.dataset.i]=pcol;drawCanvas();const n=+tpl[1];
+  if(paint.filter(Boolean).length<n){say(`${pcol}!`);return}
+  const key=Array.from({length:n},(_,i)=>ck(paint[i])).join(' '),names=Array.from({length:n},(_,i)=>paint[i]).join(', '),m=M.find(x=>x[0]===tpl&&x[1]===key);
+  if(chal){if(m&&m[2]===chal[2]){win(2);say(`${names}. You made ${NM[m[2]]}! Great job!`);$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])} ✓</span>`;chal=null}else say(`${names}. Hmm, not yet. Let's try again!`);return}
+  if(m){win();say(`${names}. That's ${NM[m[2]]}!${m[3]?' '+m[3]:''}`);$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])}</span>`}
+  else{say(`${names}. Wow! A new flag! What's its name?`);$('#pres').innerHTML='<span>A new flag!</span>'}};
+$('#pclr').onclick=()=>{paint=[];$('#pres').innerHTML='';drawCanvas();say('Clear!')};
+$('#pchal').onclick=()=>{chal=rnd(M);setTpl(chal[0]);const cs=chal[1].split(' ').map(x=>x.replace('lightblue','light blue'));say(`Can you make the flag of ${NM[chal[2]]}? ${cs.join(', ')}.`);$('#pres').innerHTML=`<span>${disp(chal[2])}?</span>`};
+
+/* ---------- Red light, green light ---------- */
+let lstate=0,pos=0,lbusy=false;
+$('#roadsvg').innerHTML=`<rect y="120" width="600" height="80" fill="#2b2f36"/><path d="M0 160H600" stroke="#ffc928" stroke-width="5" stroke-dasharray="30 22"/><rect x="560" y="120" width="14" height="80" fill="#fff"/><rect x="574" y="120" width="14" height="80" fill="#111"/><g fill="#1f8a4c" opacity=".85"><circle cx="70" cy="100" r="26"/><circle cx="240" cy="96" r="30"/><circle cx="430" cy="102" r="22"/></g>
+<g id="car"><rect x="20" y="120" width="100" height="34" rx="10" fill="${B}"/><path d="M40 120l14-22h36l16 22z" fill="${B}"/><path d="M57 103h14v15H48zM77 103h13l10 15H77z" fill="#cfe2ff"/><circle cx="45" cy="156" r="13" fill="#111"/><circle cx="96" cy="156" r="13" fill="#111"/><circle cx="45" cy="156" r="5" fill="#ccc"/><circle cx="96" cy="156" r="5" fill="#ccc"/></g>`;
+$('#bgo').innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2ecc5a"/><text x="50" y="62" font-size="34" font-weight="900" fill="#fff" text-anchor="middle" font-family="Overpass,Arial">GO</text></svg>GO`;
+$('#bstop').innerHTML=sv(sgn('stop').d)+'STOP';
+const LN=['Red light!','Yellow light!','Green light!'];
+function setLight(s){lstate=s;$('#tl').innerHTML=`<rect x="8" y="4" width="84" height="222" rx="22" fill="#22262d"/>${['#e63232','#ffc928','#2ecc5a'].map((c,i)=>`<circle cx="50" cy="${44+i*71}" r="29" fill="${i===s?c:'#454b55'}"/>`).join('')}`;say(LN[s])}
+function lightStart(){pos=0;$('#car').style.transform='translateX(0)';setLight(2)}
+function nextLight(){lbusy=true;setTimeout(()=>{lbusy=false;let s;do s=rnd([0,0,1,2,2,2]);while(s===lstate&&Math.random()<.6);setLight(s)},1400)}
+$('#bgo').onclick=()=>{if(lbusy)return;if(lstate===2){pos++;$('#car').style.transform=`translateX(${pos*72}px)`;if(pos>=6){win(3);say('You made it! Hooray!');party();lbusy=true;setTimeout(()=>{lbusy=false;lightStart()},3200);return}say('Go, go, go!');nextLight()}else say(lstate===0?'Oops! Red light. Stop!':'Yellow light. Slow down. Stop!')};
+$('#bstop').onclick=()=>{if(lbusy)return;if(lstate!==2){say('Good stop!');win();nextLight()}else say('Green light! You can go!')};
+
+/* ---------- parents ---------- */
+const LAD=[['Cờ → Màu sắc','red, blue, green, yellow… “The flag is red and white.”'],['Cờ → Con số','đếm sao: “How many stars? Five stars!”'],['Biển báo → Hình khối','circle, triangle, square, octagon'],['Biển báo → Động từ','stop, go, walk, turn, slow down, wait'],['Cờ → Con vật','eagle (Mexico), dragon (Bhutan, Wales), bird (Uganda), leaf (Canada)'],['Cờ → Thế giới quanh bé','food, weather, people: “In Japan, people eat sushi.”'],['→ Cảm xúc & giao tiếp','“I like Brazil. Which flag do you like? Why?”']];
+$('#ladder').innerHTML=LAD.map((l,i)=>`<div class="step"><b>${i+1}. ${l[0]}</b>${l[1]}</div>`).join('');
+const PH=[['Khi chơi Lego',[['Which flag are you building?','Con đang ráp cờ nước nào?'],['What color do you need?','Con cần màu gì?'],['Can you give me a red brick, please?','Đưa mẹ một viên đỏ nhé?'],['How many blue bricks?','Bao nhiêu viên xanh?'],['Wow, it looks like France!','Ồ, giống cờ Pháp!']]],
+['Khi vẽ / nặn đất',[['Let\'s make a star. A yellow star.','Mình nặn ngôi sao vàng nhé.'],['Is it big or small?','To hay nhỏ?'],['Roll, roll, roll. A circle!','Lăn lăn lăn… hình tròn!'],['Now your turn. What do you want to make?','Giờ tới con. Con muốn làm gì?'],['I love your flag!','Mẹ thích lá cờ của con!']]],
+['Trên đường đi',[['Look! What sign is that?','Nhìn kìa! Biển gì đó con?'],['Red light. We stop.','Đèn đỏ. Mình dừng lại.'],['Green light. Let\'s go!','Đèn xanh. Đi thôi!'],['We turn left here.','Mình rẽ trái ở đây.'],['Can you see a flag?','Con có thấy lá cờ nào không?']]],
+['Hỏi – đáp mỗi ngày',[['Good morning! How are you?','Chào buổi sáng! Con khỏe không?'],['I\'m happy. Are you happy?','Mẹ vui. Con có vui không?'],['What color is your shirt?','Áo con màu gì?'],['It\'s red, like the flag of Vietnam!','Màu đỏ, giống cờ Việt Nam!'],['Good night. See you tomorrow!','Chúc ngủ ngon. Mai gặp lại!']]]];
+$('#phr').innerHTML=PH.map(g=>`<div class="pbox"><h3>${g[0]}</h3>${g[1].map(p=>`<button class="ph" data-p="${p[0].replace(/"/g,'&quot;')}">${icon('star',18).replace(IC.star,'<path d="M4 9v6h4l5 4V5L8 9z"/>')}<span>${p[0]}<em>${p[1]}</em></span></button>`).join('')}</div>`).join('');
+$('#phr').onclick=e=>{const b=e.target.closest('.ph');if(b)say(b.dataset.p)};
+const RT=[['Chậm',0.7],['Vừa',0.85],['Bình thường',1]];
+const drawRates=()=>$('#rates').innerHTML=RT.map(r=>`<button class="pill ${r[1]===rate?'':'alt'}" data-r="${r[1]}">${r[0]}</button>`).join('');
+$('#rates').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;store.set('rate',rate);drawRates();say('Hello! This is my voice.')};
+$('#reset').onclick=()=>{stars=0;store.set('stars',0);showStars()};
+
+const pic=(p,cls='em')=>!p?'':(/^(v|k|c|sh|n):/.test(p)&&window.P2PIC)?window.P2PIC(p):(cls==='em'&&!/^[fs]:/.test(p)&&(p.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu)||[]).length>1)?`<span class="em em2">${p}</span>`:p.startsWith('f:')?fimg(p.slice(2)):p.startsWith('s:')?sv(sgn(p.slice(2)).d):`<span class="${cls}">${p}</span>`;
+window.APP={SG,D,flagLine,say,sayL,cap,mkU,win,party,fimg,furl,sv,sgn,pic,openCard,closeCard,ipaOf,ipaW,viW,viL,rnd,shuf,store,disp,NM,codes:Object.keys(F),rate:()=>rate,cols,COL,F};
+drawFlags();setTpl('v3');drawRates();showStars();go(location.hash.slice(1));twParse(document.body);
+}
+</script>
+<script src="topics.js"></script>
+<script src="stories.js"></script>
+<script src="journey.js"></script>
+<script src="pf2.js"></script>
+<script src="think.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
