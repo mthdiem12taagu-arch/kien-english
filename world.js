@@ -82,7 +82,7 @@ function quiz(tabs){const r0=rid;const x=rnd(C),others=shuf(C.filter(y=>y!==x&&y
     if(o===x){b.classList.add('yes');say(ok);if(!tries)win();setTimeout(()=>{if(r0===rid&&mode==='quiz')quiz(tabs)},Math.max(2800,ok.length*80))}
     else{tries++;b.classList.add('no');say(t==='fd'?`That is ${o.fd[1]}. People eat it in ${NM[o.c]}.`:`That's ${NM[o.c]}. Try again!`)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('#wbody [data-m]');if(!b)return;mode=b.dataset.m;draw()});
-window.WDATA=C;const prev=window.ONVIEW;
+window.WDATA=C;window.WCONT=CONT;const prev=window.ONVIEW;
 window.ONVIEW=v=>{if(prev)prev(v);if(v==='world'){mode=mode==='quiz'?'quiz':mode==='pass'?'pass':'map';draw()}};
 if(location.hash.slice(1)==='world')window.ONVIEW('world');
 }
