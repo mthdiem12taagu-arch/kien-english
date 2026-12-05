@@ -316,7 +316,7 @@ img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-
 .dcar .drv{position:absolute;left:0;top:0;width:7.5%}
 .dsign{display:flex;gap:6px;align-items:flex-end}.dsign svg{width:100%}
 #dnews:empty{display:none}#dnews{display:flex;gap:14px;align-items:center;background:#fff3c4;color:#2b2200;border-radius:18px;padding:10px 14px;font-weight:800}#dnews svg{width:70px;flex:none}
-.droute{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:66px}.droute span{width:62px;height:62px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;font:900 30px Overpass,sans-serif;color:var(--blue)}.droute span.ok{border-style:solid;border-color:var(--ok)}.droute svg{width:52px}.droute em{font-style:normal;font-size:22px}
+.droute{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:66px}.droute button{position:relative;width:64px;height:64px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;font-size:26px;background:var(--card);color:var(--ink);padding:0}.droute button small{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:900 15px/26px Overpass,sans-serif}.droute button.ok{border-style:solid;border-color:var(--ok)}.droute button.cur{border-color:var(--blue);border-style:solid;box-shadow:0 0 0 4px rgba(31,95,191,.25)}.droute button.hi{background:#fff3c4;transform:scale(1.12)}.droute svg{width:52px}.droute em{font-style:normal;font-size:22px}
 .dbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.dbtns button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:18px;background:var(--soft);font-size:15px}.dbtns svg{width:min(80px,100%);height:auto}
 #dlv button{min-width:44px;padding:8px 10px}#dlv .lk{opacity:.4}
 </style>
@@ -326,8 +326,8 @@ img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-
   <div class="d3"><div class="dplane" id="dplane"></div></div>
   <div class="droute" id="droute"></div>
   <div class="dbtns" id="dbtns"></div>
-  <div class="bar"><button class="pill" id="dlisten">🔊 Listen again</button><button class="pill alt" id="dslow">🐢 Slow</button><button class="pill alt" id="dundo">↩ Start again</button><button class="pill alt" id="dnew">New ▶</button></div>
-  <p class="hint">Nghe cả chuỗi lệnh rồi bấm đúng biển theo thứ tự — Kiên lái xe làm đúng lệnh đó: rẽ trái là xe rẽ sang tay trái của xe, Stop là dừng ở biển STOP, Slow down là chạy chậm… Biển nào đã gặp sẽ dựng lại trên đường. 10 level: Level 1 có 3 lệnh, lên dần tới 8 lệnh; mỗi level thêm biển đã học ở Sign Street. Xong 3 đường thì mở level tiếp theo.</p>
+  <div class="bar"><button class="pill" id="dlisten">🔊 Listen again</button><button class="pill alt" id="dslow">🐢 Slow</button><button class="pill alt" id="dauto"></button><button class="pill alt" id="dundo">↩ Start again</button><button class="pill alt" id="dnew">New ▶</button></div>
+  <p class="hint">Nghe cả chuỗi lệnh rồi bấm đúng biển theo thứ tự. Quên lệnh nào thì chạm ô số (1, 2, 3…) để nghe lại đúng lệnh đó; bật “👣 Từng lệnh” để xe chạy xong lệnh này thì tự đọc lệnh tiếp theo — Kiên lái xe làm đúng lệnh đó: rẽ trái là xe rẽ sang tay trái của xe, Stop là dừng ở biển STOP, Slow down là chạy chậm… Biển nào đã gặp sẽ dựng lại trên đường. 10 level: Level 1 có 3 lệnh, lên dần tới 8 lệnh; mỗi level thêm biển đã học ở Sign Street. Xong 3 đường thì mở level tiếp theo.</p>
 </div></section>
 
 <style>
@@ -690,43 +690,68 @@ function nextQ(){if(fr.n>=FN){fdone();return}qcur=mkQ2();tries=0;const q=qcur;
     else{tries++;b.classList.add('no');const nm=NMX(q,x);say(q.t==='count'||q.t==='sides'?`Not ${nm}. Let's count again!`:`Oops! That's ${nm}. Try again!`)}}}
 
 /* ---------- Paint a flag ---------- */
-const TPL={h3:'3 sọc ngang',v3:'3 sọc dọc',h2:'2 sọc ngang',circle:'Hình tròn',star:'Ngôi sao',moon:'Trăng & sao',cross:'Chữ thập',nordic:'Chữ thập lệch',chile:'Ô vuông & sao'};
+const TPL={h3:'3 sọc ngang',v3:'3 sọc dọc',h2:'2 sọc ngang',v2:'2 sọc dọc',circle:'Hình tròn',star:'Ngôi sao',h3star:'3 sọc + sao',v3star:'3 sọc dọc + sao',h2star:'2 sọc + sao',china:'Nhiều sao',moon:'Trăng & sao',sgp:'Trăng & 5 sao',v2moon:'2 sọc dọc + trăng',h3circle:'3 sọc + hình tròn',h2tri:'2 sọc + tam giác',h3tri:'3 sọc + tam giác',cross:'Chữ thập',nordic:'Chữ thập lệch',nordic2:'Chữ thập 2 lớp',chile:'Ô vuông & sao'};
 const starPts=(cx,cy,r)=>Array.from({length:10},(_,k)=>{const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.4:r;return(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}).join(' ');
-const SHAPES={circle:{r:['background','circle'],e:['<rect width="300" height="200"/>','<circle cx="150" cy="100" r="56"/>']},
+const crescent=(cx,cy,R,d,r)=>{const x=(R*R-r*r+d*d)/(2*d),y=Math.sqrt(R*R-x*x),X=(cx+x).toFixed(1);return `M${X} ${(cy-y).toFixed(1)}A${R} ${R} 0 1 0 ${X} ${(cy+y).toFixed(1)}A${r} ${r} 0 1 1 ${X} ${(cy-y).toFixed(1)}Z`};
+const starPath=(cx,cy,r)=>'M'+starPts(cx,cy,r).split(' ').join('L')+'Z';
+const ST3=['<rect width="300" height="66.7"/>','<rect y="66.7" width="300" height="66.7"/>','<rect y="133.3" width="300" height="66.7"/>'],ST2=['<rect width="300" height="100"/>','<rect y="100" width="300" height="100"/>'],SV3=['<rect width="100" height="200"/>','<rect x="100" width="100" height="200"/>','<rect x="200" width="100" height="200"/>'];
+const R3=['top stripe','middle stripe','bottom stripe'],R2=['top stripe','bottom stripe'];
+const SHAPES={h3star:{r:[...R3,'star'],e:[...ST3,`<polygon points="${starPts(150,104,48)}"/>`]},
+v3star:{r:['left stripe','middle stripe','right stripe','star'],e:[...SV3,`<polygon points="${starPts(150,104,38)}"/>`]},
+h2star:{r:[...R2,'star'],e:[...ST2,`<polygon points="${starPts(150,103,40)}"/>`]},
+china:{r:['background','big star','small stars'],e:['<rect width="300" height="200"/>',`<polygon points="${starPts(58,62,38)}"/>`,`<path d="${[[112,24],[132,46],[132,76],[112,98]].map(([x,y])=>starPath(x,y,13)).join('')}"/>`]},
+sgp:{r:[...R2,'moon','stars'],e:[...ST2,`<path d="${crescent(58,50,32,11,29)}"/>`,`<path d="${[0,1,2,3,4].map(k=>{const a=-Math.PI/2+k*2*Math.PI/5;return starPath(96+17*Math.cos(a),52+17*Math.sin(a),9)}).join('')}"/>`]},
+v2moon:{r:['left side','right side','moon','star'],e:['<rect width="150" height="200"/>','<rect x="150" width="150" height="200"/>',`<path d="${crescent(150,100,50,14,42)}"/>`,`<polygon points="${starPts(186,100,20)}"/>`]},
+h3circle:{r:[...R3,'circle'],e:['<rect width="300" height="50"/>','<rect y="50" width="300" height="100"/>','<rect y="150" width="300" height="50"/>','<circle cx="150" cy="100" r="34"/>']},
+h2tri:{r:[...R2,'triangle'],e:[...ST2,'<polygon points="0,0 150,100 0,200"/>']},
+h3tri:{r:[...R3,'triangle'],e:[...ST3,'<polygon points="0,0 115,100 0,200"/>']},
+nordic2:{r:['background','cross','inner cross'],e:['<rect width="300" height="200"/>','<path d="M82 0h56v72H300v56H138v72H82v-72H0V72h82z"/>','<path d="M96 0h28v86H300v28H124v86H96v-86H0V86h96z"/>']},
+circle:{r:['background','circle'],e:['<rect width="300" height="200"/>','<circle cx="150" cy="100" r="56"/>']},
 star:{r:['background','star'],e:['<rect width="300" height="200"/>',`<polygon points="${starPts(150,104,66)}"/>`]},
-moon:{r:['background','moon','star'],e:['<rect width="300" height="200"/>','<path d="M150 52A48 48 0 1 0 150 148A38 38 0 1 1 150 52Z"/>',`<polygon points="${starPts(178,100,22)}"/>`]},
+moon:{r:['background','moon','star'],e:['<rect width="300" height="200"/>','<path d="M169.4 59.6A50 50 0 1 0 169.4 140.4A42 42 0 1 1 169.4 59.6Z"/>',`<polygon points="${starPts(196,100,21)}"/>`]},
 cross:{r:['background','cross'],e:['<rect width="300" height="200"/>','<path d="M130 40h40v40h40v40h-40v40h-40v-40H90V80h40z"/>']},
 nordic:{r:['background','cross'],e:['<rect width="300" height="200"/>','<path d="M84 0h34v84h182v32H118v84H84v-84H0V84h84z"/>']},
 chile:{r:['top stripe','bottom stripe','square','star'],e:['<rect x="100" width="200" height="100"/>','<rect y="100" width="300" height="100"/>','<rect width="100" height="100"/>',`<polygon points="${starPts(50,52,30)}"/>`]}};
 const M=[['v3','blue white red','fr'],['v3','green white red','it','Mexico has these colors too, with an eagle!'],['v3','green white orange','ie'],['v3','black yellow red','be'],['v3','blue yellow red','ro','Chad looks the same!'],['v3','orange white green','ci'],['v3','green yellow red','ml'],['v3','red yellow green','gn'],['v3','green white green','ng'],['v3','red white red','pe','Canada has a red leaf in the middle!'],
 ['h3','black red yellow','de'],['h3','white blue red','ru'],['h3','red white blue','nl'],['h3','red white red','at'],['h3','red white green','hu'],['h3','white green red','bg'],['h3','blue black white','ee'],['h3','yellow green red','lt'],['h3','red white black','ye','Egypt has an eagle in the middle!'],['h3','green white blue','sl'],['h3','green yellow blue','ga'],['h3','red blue orange','am'],['h3','yellow blue red','co'],['h3','red yellow green','bo'],['h3','orange white green','in','India has a blue wheel in the middle!'],['h3','green white red','ir'],['h3','red white lightblue','lu'],['h3','lightblue white lightblue','ar','Argentina has a yellow sun in the middle!'],['h3','blue white blue','ni'],
 ['h2','red white','id','Monaco looks the same!'],['h2','white red','pl'],['h2','blue yellow','ua'],
-['circle','white red','jp'],['circle','green red','bd'],['circle','lightblue yellow','pw'],['star','red yellow','vn'],['star','lightblue white','so'],['moon','red white white','tr'],['cross','red white','ch'],['nordic','blue yellow','se'],['nordic','red white','dk'],['nordic','white blue','fi'],['chile','white red blue white','cl']];
+['circle','white red','jp'],['circle','green red','bd'],['circle','lightblue yellow','pw'],['star','red yellow','vn'],['star','lightblue white','so'],['moon','red white white','tr'],['cross','red white','ch'],['nordic','blue yellow','se'],['nordic','red white','dk'],['nordic','white blue','fi'],['chile','white red blue white','cl'],
+['h2','blue red','ht','Haiti has a coat of arms in the middle!'],['h2','white lightblue','sm','San Marino has a coat of arms in the middle!'],
+['v2','green red','pt','Portugal has a shield in the middle!'],['v2','yellow white','va','Vatican City has keys on the white side!'],['v2','white red','mt'],
+
+['h3star','yellow green red white','mm'],['h3star','red yellow green black','gh'],
+['v3star','green red yellow yellow','cm'],['v3star','green yellow red green','sn'],
+['h2star','red green yellow','bf'],['china','red yellow yellow','cn'],['sgp','red white white white','sg'],
+['v2moon','green white red red','dz'],['h3circle','red blue red white','la'],['h3circle','orange white green orange','ne'],
+['h2tri','white red blue','cz'],['h2tri','blue red white','ph','The Philippines has a sun and three stars!'],
+['h3tri','black white green red','ps','Jordan looks almost the same, with a white star!'],['h3tri','red white black green','sd'],
+['nordic2','red white blue','no'],['nordic2','blue white red','is']];
 const PK=['red','white','blue','light blue','green','yellow','orange','black'];
-let tpl='v3',pcol='red',paint=[],chal=null;
+let tpl='v3',pcol='red',paint=[],chal=null,pall=false,plast='';
 const ck=c=>c.replace('light blue','lightblue'),uk=c=>c.replace('lightblue','light blue');
 const nReg=()=>SHAPES[tpl]?SHAPES[tpl].e.length:+tpl[1];
 function drawCanvas(){const fillOf=i=>paint[i]?COL[paint[i]]:'#fff';
   if(SHAPES[tpl]){$('#canvas').innerHTML=SHAPES[tpl].e.map((el,i)=>el.replace(/^<(\w+)/,`<$1 data-i="${i}" fill="${fillOf(i)}" stroke="#333" stroke-width="2.5"`)).join('');return}
   const n=+tpl[1],h=tpl[0]==='h';$('#canvas').innerHTML=Array.from({length:n},(_,i)=>`<rect data-i="${i}" x="${h?0:i*300/n}" y="${h?i*200/n:0}" width="${h?300:300/n}" height="${h?200/n:200}" fill="${fillOf(i)}" stroke="#333" stroke-width="2.5"/>`).join('')}
-function setTpl(t){tpl=t;paint=[];$('#pres').innerHTML='';$('#ptpl').innerHTML=Object.entries(TPL).map(([k,v])=>`<button class="pill ${k===tpl?'':'alt'}" data-t="${k}">${v}</button>`).join('');drawCanvas()}
-const promptS=c=>{const cs=c[1].split(' ').map(uk);const S=SHAPES[c[0]];return [`Can you make the flag of ${NM[c[2]]}?`,...(S?cs.map((x,i)=>S.r[i]==='background'?`A ${x} background.`:`A ${x} ${S.r[i]}.`):cs.map(x=>x[0].toUpperCase()+x.slice(1)+'.'))]};
+function setTpl(t){tpl=t;paint=[];$('#pres').innerHTML='';$('#ptpl').innerHTML=`<button class="pill ${pall?'':'alt'}" data-t="all" style="${pall?'background:var(--ok)':''}">🎲 Tất cả <small style="opacity:.7">${M.length}</small></button>`+Object.entries(TPL).map(([k,v])=>`<button class="pill ${k===tpl?'':'alt'}" data-t="${k}">${v} <small style="opacity:.7">${M.filter(x=>x[0]===k).length}</small></button>`).join('');drawCanvas()}
+const promptS=c=>{const cs=c[1].split(' ').map(uk);const S=SHAPES[c[0]];return [`Can you make the flag of ${NM[c[2]]}?`,...(S?cs.map((x,i)=>S.r[i]==='background'?`A ${x} background.`:/s$/.test(S.r[i])?`${x[0].toUpperCase()+x.slice(1)} ${S.r[i]}.`:`A ${x} ${S.r[i]}.`):cs.map(x=>x[0].toUpperCase()+x.slice(1)+'.'))]};
 function showPrompt(){const p=$('#pprompt');if(!chal){p.innerHTML='';p.style.display='none';return}p.style.display='flex';
   p.innerHTML=`<button class="pill" id="pp1">🔊 Đề bài</button><button class="pill alt" id="pp2">🐢 Đọc chậm</button><button class="pill alt" id="pp3">🔊 Tên nước</button><b style="font-size:22px">${escH(disp(chal[2]))}</b><small class="vi" style="font-size:16px">${escH(viW(NM[chal[2]]))}</small>`;
   $('#pp1').onclick=()=>playSeq(promptS(chal),{gap:900});$('#pp2').onclick=()=>playSeq(promptS(chal),{gap:2200});$('#pp3').onclick=()=>say(NM[chal[2]])}
-$('#ptpl').onclick=e=>{const b=e.target.closest('button');if(b){chal=null;showPrompt();setTpl(b.dataset.t);}};
+$('#ptpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='all'){pall=true;newChal();return}pall=false;chal=null;showPrompt();setTpl(b.dataset.t)};
 $('#pal').innerHTML=PK.map(c=>`<button data-c="${c}" aria-label="${c}" aria-pressed="${c===pcol}" style="background:${COL[c]}"></button>`).join('');
 $('#pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pcol=b.dataset.c;$('#pal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));say(pcol[0].toUpperCase()+pcol.slice(1)+'!')};
 $('#canvas').onclick=e=>{const r=e.target.closest('[data-i]');if(!r)return;const ri=+r.dataset.i;paint[ri]=pcol;drawCanvas();const n=nReg(),S=SHAPES[tpl];
-  if(paint.filter(Boolean).length<n){say(S?(S.r[ri]==='background'?`${pcol} background!`:`A ${pcol} ${S.r[ri]}!`):`${pcol}!`);return}
+  if(paint.filter(Boolean).length<n){say(S?(S.r[ri]==='background'?`${pcol} background!`:/s$/.test(S.r[ri])?`${pcol} ${S.r[ri]}!`:`A ${pcol} ${S.r[ri]}!`):`${pcol}!`);return}
   const key=Array.from({length:n},(_,i)=>ck(paint[i])).join(' '),m=M.find(x=>x[0]===tpl&&x[1]===key);
-  const names=S?(tpl==='chile'?Array.from({length:n},(_,i)=>`a ${paint[i]} ${S.r[i]}`).join(', '):`${S.r.slice(1).map((nm,i)=>`a ${paint[i+1]} ${nm}`).join(' and ')} on a ${paint[0]} background`):Array.from({length:n},(_,i)=>paint[i]).join(', ');
+  const ar=(c,nm)=>`${/s$/.test(nm)?'':'a '}${c} ${nm}`;const names=S?(S.r[0]!=='background'?Array.from({length:n},(_,i)=>ar(paint[i],S.r[i])).join(', '):`${S.r.slice(1).map((nm,i)=>ar(paint[i+1],nm)).join(' and ')} on a ${paint[0]} background`):Array.from({length:n},(_,i)=>paint[i]).join(', ');
   const Names=names[0].toUpperCase()+names.slice(1);
   if(chal){if(m&&m[2]===chal[2]){win(2);playSeq([`${Names}.`,`You made ${NM[m[2]]}!`,'Great job!'],{gap:700});$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])} ✓</span>`;chal=null;showPrompt()}else playSeq([`${Names}.`,'Hmm, not yet.','Listen again!'],{gap:700});return}
   if(m){win();cheer(`Great painting, ${kname()}!`);playSeq([`${Names}.`,`That's ${NM[m[2]]}!`,...(m[3]?[m[3]]:[])],{gap:700});$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])}</span>`}
   else{playSeq([`${Names}.`,'Wow! A new flag!'],{gap:700});$('#pres').innerHTML='<span>A new flag!</span>'}};
 $('#pclr').onclick=()=>{paint=[];$('#pres').innerHTML='';drawCanvas();say('Clear!')};
-$('#pchal').onclick=()=>{const pool=SHAPES[tpl]||['h3','v3','h2'].includes(tpl)?M.filter(x=>x[0]===tpl):M;chal=rnd(pool.length?pool:M);setTpl(chal[0]);showPrompt();playSeq(promptS(chal),{gap:1100})};
+function newChal(){let t0=tpl;if(pall){const ts=[...new Set(M.map(x=>x[0]))].filter(t=>t!==tpl);t0=rnd(ts)}let pool=M.filter(x=>x[0]===t0);if(!pool.length)pool=M;if(pool.length>1)pool=pool.filter(x=>x[2]!==plast);chal=rnd(pool);plast=chal[2];setTpl(chal[0]);showPrompt();playSeq(promptS(chal),{gap:1100})}
+$('#pchal').onclick=newChal;
 
 /* ---------- Listen & Drive ---------- */
 const DK={ahead:{sg:'ahead',n:'Go straight',s:['Go straight.','Go ahead.'],a:'move'},
@@ -739,7 +764,7 @@ const DLV=[[3,['ahead','left','right']],[3,['ahead','left','right','stop']],[4,[
  [5,['ahead','left','right','stop','kids','walk','park']],[6,['ahead','left','right','stop','slow','walk','park','bus']],[6,['ahead','left','right','stop','kids','bus','park','horn']],
  [7,Object.keys(DK)],[8,Object.keys(DK)]];
 const DIRS=[[0,-1],[1,0],[0,1],[-1,0]],PX=c=>6+11*c,PY=r=>8+16.8*r,NC=8,NR=5;
-let dlv=Math.min(store.get('d2lv',1),10),dmax=store.get('d2max',1),dseq=[],dsent=[],dpick=[],dok=0,dbusy=false,dpos=null,dtrail=[],dsim0=null;
+let dauto=store.get('dauto',false),dlv=Math.min(store.get('d2lv',1),10),dmax=store.get('d2max',1),dseq=[],dsent=[],dpick=[],dok=0,dbusy=false,dpos=null,dtrail=[],dsim0=null;
 const isMove=k=>DK[k].a!=='stop';
 function dsim(seq){let c=4,r=NR,h=0;const pts=[[c,r]];for(const k of seq){const a=DK[k].a;if(a==='left')h=(h+3)%4;else if(a==='right')h=(h+1)%4;if(a!=='stop'){c+=DIRS[h][0];r+=DIRS[h][1];if(c<0||c>NC||r<0||r>NR||h===2)return null;pts.push([c,r])}}return {c,r,pts}}
 function dgen(){const [n,pool]=DLV[dlv-1];for(let t=0;t<400;t++){const s=[];for(let i=0;i<n;i++){const last=i===n-1;let k,g=0;
@@ -775,27 +800,31 @@ function ddo(k,cb){const a=DK[k].a;
   else if(a==='slow'){dputSign(k,true);setTimeout(()=>dmove(2.6,cb),400)}
   else if(a==='park'){dputSign(k,true);setTimeout(()=>dmove(1.6,cb),300)}
   else{dputSign(k);setTimeout(cb,1700)}}
-function droute(){$('#droute').innerHTML=dseq.map((k,i)=>`<span class="${dpick[i]?'ok':''}">${dpick[i]?sv(sgn(DK[dpick[i]].sg).d):'?'}</span>`).join('<em>→</em>')}
+function droute(hi){$('#droute').innerHTML=dseq.map((k,i)=>`<button data-i="${i}" class="${dpick[i]?'ok':''} ${i===dpick.length?'cur':''} ${i===hi?'hi':''}"><small>${i+1}</small>${dpick[i]?sv(sgn(DK[dpick[i]].sg).d):'🔊'}</button>`).join('<em>→</em>')}
+$('#droute').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;droute(i);playSeq([`Number ${i+1}.`,dsent[i]],{gap:500,onDone:()=>droute()})};
+const dplayAll=(pre=[],gap=1000)=>playSeq([...pre,...dsent],{gap,onStart:k=>droute(k-pre.length),onDone:()=>droute()});
 function dlvBar(){$('#dlv').innerHTML=DLV.map((_,i)=>{const l=i+1;return `<button class="pill ${l===dlv?'':'alt'} ${l>dmax?'lk':''}" data-l="${l}">${l>dmax?'🔒':l}</button>`}).join('')+`<b style="margin-left:6px">${'●'.repeat(dok)}${'○'.repeat(3-dok)}</b>`}
 function dbtns(){$('#dbtns').innerHTML=DLV[dlv-1][1].map(k=>`<button data-k="${k}">${sv(sgn(DK[k].sg).d)}<b>${DK[k].n}</b></button>`).join('')}
 function dnew(intro){dbusy=false;dpick=[];const [s,sim]=dgen();dseq=s;dsim0=sim;
-  dsent=dseq.map((k,i)=>{const p=rnd(DK[k].s);return i>0?'Then '+p[0].toLowerCase()+p.slice(1):p});
+  dsent=dseq.map((k,i)=>rnd(DK[k].s));
   dlvBar();dbtns();dscene([sim.c,sim.r]);droute();$('#dnews').innerHTML='';
   const prev=dlv>1?DLV[dlv-2][1]:[],nw=DLV[dlv-1][1].filter(k=>!prev.includes(k));
   if(intro&&nw.length&&dlv>1){$('#dnews').innerHTML=nw.map(k=>sv(sgn(DK[k].sg).d)).join('')+`<div>New sign! ${nw.map(k=>DK[k].n).join(', ')}</div>`;
-    playSeq([`Level ${dlv}!`,'New sign!',...nw.flatMap(k=>splitS(sgn(DK[k].sg).s)),'Listen and drive!',...dsent],{gap:1000})}
-  else playSeq([`Level ${dlv}.`,'Listen and drive!',...dsent],{gap:1000})}
+    dplayAll([`Level ${dlv}!`,'New sign!',...nw.flatMap(k=>splitS(sgn(DK[k].sg).s)),'Listen and drive!'])}
+  else dplayAll([`Level ${dlv}.`,'Listen and drive!'])}
 $('#dlv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;if(l>dmax){say(`Finish level ${dmax} first!`);return}dlv=l;store.set('d2lv',dlv);dok=0;dnew(true)};
-$('#dlisten').onclick=()=>playSeq(dsent,{gap:1000});$('#dslow').onclick=()=>playSeq(dsent,{gap:2300});
+$('#dlisten').onclick=()=>dplayAll();$('#dslow').onclick=()=>dplayAll([],2300);
+const dautoBtn=()=>{$('#dauto').textContent=dauto?'👣 Từng lệnh: Bật':'👣 Từng lệnh: Tắt';$('#dauto').className='pill '+(dauto?'':'alt')};dautoBtn();
+$('#dauto').onclick=()=>{dauto=!dauto;store.set('dauto',dauto);dautoBtn();if(dauto&&dpick.length<dseq.length)playSeq([`Number ${dpick.length+1}.`,dsent[dpick.length]],{gap:400})};
 $('#dundo').onclick=()=>{if(dbusy)return;say('Start again!');dpick=[];droute();dscene([dsim0.c,dsim0.r])};$('#dnew').onclick=()=>dnew();
 $('#dbtns').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||dbusy)return;const k=b.dataset.k,i=dpick.length;
   if(k===dseq[i]){dpick.push(k);droute();say(DK[k].n+'!');dbusy=true;
-    ddo(k,()=>{if(dpick.length<dseq.length){dbusy=false;return}
+    ddo(k,()=>{if(dpick.length<dseq.length){dbusy=false;if(dauto)playSeq([`Number ${dpick.length+1}.`,dsent[dpick.length]],{gap:400});return}
       $('#ddrv').innerHTML=DRV('clap','laugh');win(Math.ceil(dlv/2));cheer(`Super driver, ${kname()}!`);dok++;
       say(rnd(['Great driving, Kiên!','You did it! Super driver!','Perfect! Well done!']).replace('Kiên',store.get('name','Kiên')));
       let up=false;if(dok>=3){dok=0;if(dlv<10){dlv++;up=true;dmax=Math.max(dmax,dlv);store.set('d2max',dmax);store.set('d2lv',dlv)}}
       dlvBar();setTimeout(()=>{if($('#v-light').classList.contains('on'))dnew(up)},up?3800:3400)})}
-  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');playSeq([`Not ${DK[k].n.toLowerCase()}.`,'Listen again.',dsent[i]],{gap:600})}};
+  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');playSeq([`Not ${DK[k].n.toLowerCase()}.`,`Number ${i+1}.`,dsent[i]],{gap:600})}};
 function lightStart(){dok=0;dnew(true);setTimeout(()=>{if($('#ddrv')&&!$('#ddrv svg').innerHTML)$('#ddrv').innerHTML=DRV()},400)}
 window.DDBG=()=>({dseq,dpos,dlv,dmax});
 
