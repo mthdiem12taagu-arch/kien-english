@@ -101,7 +101,7 @@ function drawStory(){const P=PP,p=P[pg],en=fill(p.en);qmode=false;
   $('#stl').onclick=()=>{if(A.isPlaying(pid)){A.stopSpeak();hl(-1);btn(false)}else playAll()};
   $('#stv').onclick=()=>{A.stopSpeak();hl(-1);btn(false);if(!sayL(fill(p.vi),'vi'))say('Vietnamese voice is not on this tablet.')};
   $('#stsent').onclick=e=>{const sp=e.target.closest('.sp');if(sp){const k=+sp.dataset.k;btn(false);hl(k);A.playSeq([SS[k]],{onDone:()=>hl(-1)});return}const b=e.target.closest('[data-w]');if(b){btn(false);say(b.dataset.w.replace(/[.,!?]/g,''))}};
-  $('#stback').onclick=()=>{A.stopSpeak();storyList()};$('#stp').onclick=()=>{pg=(pg-1+P.length)%P.length;drawStory()};$('#stn').onclick=()=>{if(pg===P.length-1){win();storyList();say('The end! Great listening!');return}pg++;drawStory()};
+  $('#stback').onclick=()=>{A.stopSpeak();storyList()};$('#stp').onclick=()=>{pg=(pg-1+P.length)%P.length;drawStory()};$('#stn').onclick=()=>{if(pg===P.length-1){win();window.CHEER&&window.CHEER('The end! Great listening!');storyList();say('The end! Great listening!');return}pg++;drawStory()};
   $('#stq').onclick=()=>{A.stopSpeak();hl(-1);btn(false);qmode=true;say(p.q[0]);document.querySelectorAll('#scene .hs').forEach(g=>g.classList.remove('no'))};
   let tries=0;
   $('#scene').onclick=e=>{const g=e.target.closest('.hs');if(!g)return;const it=p.it.find(x=>x[0]===g.dataset.h);bounce(g);btn(false);hl(-1);
@@ -191,7 +191,7 @@ function drawMis(){$('#htop').innerHTML=`<div class="mis">${mis2.ws.map(w=>`<but
   $('#htop .mis').onclick=e=>{const b=e.target.closest('[data-w]');if(b)say(art2(b.dataset.w)+'.')}}
 function tap(it,g){if(hm==='explore'){say(lineOf(it));return}
   if(hm==='find'&&hq){if(hq.a.includes(it[0])){const ok=`Yes! ${lineOf(it).split('? ')[1]||''}`;say(ok);if(!htries)win();const r=++rid;setTimeout(()=>{if(r===rid&&hm==='find'&&$('#v-hunt').classList.contains('on'))start()},Math.max(2800,ok.length*85))}else{htries++;g.classList.add('no');say(`That's ${art2(fill(it[5]))}. ${hq.q}`)}return}
-  if(hm==='mission'&&mis2){const w=it[5];if(mis2.ws.includes(w)&&!mis2.got.includes(w)){mis2.got.push(w);drawMis();say(`I see ${art2(w)}!`);if(mis2.got.length===mis2.ws.length){win(2);party();setTimeout(()=>say('Mission complete! Great looking!'),1200)}}else say(`That's ${art2(fill(w))}.`);return}
+  if(hm==='mission'&&mis2){const w=it[5];if(mis2.ws.includes(w)&&!mis2.got.includes(w)){mis2.got.push(w);drawMis();say(`I see ${art2(w)}!`);if(mis2.got.length===mis2.ws.length){win(2);window.CHEER&&window.CHEER('Mission complete!');setTimeout(()=>say('Mission complete! Great looking!'),1200)}}else say(`That's ${art2(fill(w))}.`);return}
   say(lineOf(it))}
 
 /* ===== Journey map + companion ===== */

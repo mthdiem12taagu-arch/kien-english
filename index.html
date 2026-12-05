@@ -242,9 +242,9 @@ img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-
 .card{width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--card);border-radius:26px;padding:22px;display:grid;gap:16px;animation:pop .35s}
 .card .big{width:min(100%,360px);justify-self:center;cursor:pointer}
 .card .big svg{width:100%;height:auto;display:block}
-.ssent{display:grid;gap:6px}.srow2{display:flex;gap:10px;align-items:center;padding:4px 8px;border-radius:16px}.srow2.sp-on{background:#fff6d6}.srow2 .sp{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}
+.ssent{display:grid;gap:6px}.srow2{display:flex;gap:10px;align-items:center;padding:4px 8px;border-radius:16px}.srow2.sp-on{background:#fff3c4;color:#2b2200}.srow2.sp-on button:not(.sp),.srow2.sp-on .ipa,.srow2.sp-on .vi{color:#2b2200!important}.srow2 .sp{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}
 .sents{display:grid;gap:6px}.srow{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:14px;cursor:pointer}
-.srow.sp-on{background:#fff6d6;color:#2b2200}.srow .sp{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}
+.srow.sp-on{background:#fff3c4;color:#2b2200}.srow.sp-on *:not(.sp){color:#2b2200!important}.srow .sp{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px}
 .stx{font-size:19px;font-weight:700;line-height:1.3}.stx .ipa{font-size:14px}.stx .vi{font-size:14px}
 .card h3{font-size:clamp(32px,6vw,46px);font-weight:900;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -304,17 +304,28 @@ img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-
 .gobtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 .gobtns button{border-radius:24px;padding:14px;display:grid;justify-items:center;gap:6px;font-size:28px;font-weight:900;background:var(--soft)}
 .gobtns svg{width:96px;height:96px}
-#dmap{width:100%;height:auto;display:block}
-.droute{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:84px}.droute span{width:76px;height:76px;border-radius:16px;border:3px dashed var(--line);display:grid;place-items:center;font:900 36px Overpass,sans-serif;color:var(--blue)}.droute span.ok{border-style:solid;border-color:var(--ok)}.droute svg{width:64px}.droute em{font-style:normal;font-size:26px}
-.dbtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.dbtns button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:18px;background:var(--soft);font-size:15px}.dbtns svg{width:min(90px,100%)}
+.d3{perspective:1000px;perspective-origin:50% -10%;overflow:hidden;border-radius:22px;background:linear-gradient(#9fd4ff,#dff2ff 40%);padding-top:4px}
+.dplane{position:relative;width:96%;margin:-9% auto 1%;aspect-ratio:900/620;transform:rotateX(50deg);transform-style:preserve-3d;transform-origin:50% 100%}
+.dplane>svg.gr{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bb{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(-50deg);pointer-events:none}.bb svg{display:block;width:100%;height:auto}
+.bb.pop{animation:bbpop .5s ease-out}@keyframes bbpop{0%{transform:translate(-50%,-100%) rotateX(-50deg) scale(.2)}70%{transform:translate(-50%,-100%) rotateX(-50deg) scale(1.25)}100%{transform:translate(-50%,-100%) rotateX(-50deg) scale(1)}}
+.dcar{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transform-style:preserve-3d;transition-property:transform;transition-timing-function:ease-in-out}
+.dcar .body{position:absolute;left:0;top:0;width:6.4%;transition:transform .6s ease-in-out}
+.dcar .drv{position:absolute;left:0;top:0;width:7.5%}
+.dsign{display:flex;gap:6px;align-items:flex-end}.dsign svg{width:100%}
+#dnews:empty{display:none}#dnews{display:flex;gap:14px;align-items:center;background:#fff3c4;color:#2b2200;border-radius:18px;padding:10px 14px;font-weight:800}#dnews svg{width:70px;flex:none}
+.droute{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:66px}.droute span{width:62px;height:62px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;font:900 30px Overpass,sans-serif;color:var(--blue)}.droute span.ok{border-style:solid;border-color:var(--ok)}.droute svg{width:52px}.droute em{font-style:normal;font-size:22px}
+.dbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.dbtns button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:18px;background:var(--soft);font-size:15px}.dbtns svg{width:min(80px,100%);height:auto}
+#dlv button{min-width:44px;padding:8px 10px}#dlv .lk{opacity:.4}
 </style>
-<section class="view" id="v-light"><div class="wrap" style="display:grid;gap:14px">
-  <div class="bar" style="justify-content:flex-start" id="dlv"></div>
-  <svg id="dmap" viewBox="0 0 600 200"></svg>
+<section class="view" id="v-light"><div class="wrap" style="display:grid;gap:12px">
+  <div class="bar" style="justify-content:flex-start;gap:6px" id="dlv"></div>
+  <div id="dnews"></div>
+  <div class="d3"><div class="dplane" id="dplane"></div></div>
   <div class="droute" id="droute"></div>
   <div class="dbtns" id="dbtns"></div>
-  <div class="bar"><button class="pill" id="dlisten">🔊 Listen again</button><button class="pill alt" id="dslow">🐢 Slow</button><button class="pill alt" id="dundo">↩ Undo</button><button class="pill alt" id="dnew">New ▶</button></div>
-  <p class="hint">Nghe lệnh lái xe rồi bấm đúng biển theo thứ tự. Level 1: 1 lệnh · Level 2: 2 lệnh (“Go straight, then turn left.”) · Level 3: 3 lệnh. Luyện nghe câu dài và ghi nhớ thứ tự — tư duy bằng tiếng Anh.</p>
+  <div class="bar"><button class="pill" id="dlisten">🔊 Listen again</button><button class="pill alt" id="dslow">🐢 Slow</button><button class="pill alt" id="dundo">↩ Start again</button><button class="pill alt" id="dnew">New ▶</button></div>
+  <p class="hint">Nghe cả chuỗi lệnh rồi bấm đúng biển theo thứ tự — Kiên lái xe làm đúng lệnh đó: rẽ trái là xe rẽ sang tay trái của xe, Stop là dừng ở biển STOP, Slow down là chạy chậm… Biển nào đã gặp sẽ dựng lại trên đường. 10 level: Level 1 có 3 lệnh, lên dần tới 8 lệnh; mỗi level thêm biển đã học ở Sign Street. Xong 3 đường thì mở level tiếp theo.</p>
 </div></section>
 
 <style>
@@ -382,11 +393,18 @@ img.tw{height:1em;width:1em;margin:0 .04em;vertical-align:-.12em;display:inline-
 <style>
 .cap{position:fixed;left:50%;top:88px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);background:var(--asph);color:#fff;padding:10px 20px;border-radius:18px;font-weight:700;font-size:19px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
 .cap.on{opacity:1}.cap .ipa{color:#ffd76a;font-size:16px}
+.masc{position:fixed;right:10px;bottom:10px;z-index:56;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transition:all .45s ease}
+.masc .mfig{pointer-events:auto;width:118px;padding:0;background:none;border:0;transition:width .45s ease,opacity .45s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}.masc .mfig svg{width:100%;height:auto;display:block}
+.masc .mbub{background:#fff;color:#2b2200;font:800 18px/1.25 Overpass,sans-serif;padding:8px 14px;border-radius:16px;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.2);margin-bottom:4px;transition:opacity .3s}
+.masc[hidden]{display:none}.masc.mini .mfig{width:52px;opacity:.85}.masc.mini .mbub{opacity:0}
+.masc.cheer{right:50%;bottom:22vh;transform:translateX(50%);z-index:69;align-items:center}.masc.cheer .mfig{width:min(46vw,220px);animation:mjump .6s ease-in-out 3}.masc.cheer .mbub{font-size:24px;max-width:80vw;text-align:center}
+@keyframes mjump{50%{transform:translateY(-22px)}}
+@media (prefers-reduced-motion:reduce){.masc.cheer .mfig{animation:none}}
 .party{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .party i{position:absolute;top:-40px;width:34px;height:24px;border-radius:3px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
-<button class="hud" id="hud"></button><div class="cap" id="cap"></div><div class="party" id="party"></div>
+<button class="hud" id="hud"></button><div class="cap" id="cap"></div><div class="party" id="party"></div><div class="masc" id="masc" hidden><div class="mbub" id="mbub"></div><button class="mfig" id="mfig" aria-label="Kiên"></button></div>
 
 <script src="flags.js"></script>
 <script src="ipa.js"></script>
@@ -514,7 +532,19 @@ const sgn=id=>SG.find(x=>x.id===id);
 
 /* ---------- routing ---------- */
 const TT={home:'Flags and Signs',flags:'Flag World',signs:'Sign Street',find:'Find it!',paint:'Paint a Flag',light:'Listen & Drive',parents:'Góc bố mẹ',topics:'World of Words',sight:'Sight Words',me:'About Me',journey:'My Journey',pf2:'PF2 Units',think:'Think & Play',world:'World Trip',story:'Story Time',hunt:'Picture Hunt'};
-function go(v){if(!TT[v])v='home';closeCard();seqId++;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('#ttl').textContent=TT[v];window.scrollTo(0,0);if(v==='find'&&!qcur)nextQ();if(v==='light')lightStart();if(window.ONVIEW)window.ONVIEW(v)}
+
+/* ---------- Mascot ---------- */
+const GREET={flags:"Hi! Let's look at flags!",signs:"Hi! Let's learn road signs!",find:"Hi! Let's find it!",paint:"Hi! Let's paint a flag!",light:"Hi! Let's drive!",topics:"Hi! Let's learn new words!",sight:"Hi! Let's read!",me:"Hi! Tell me about you!",journey:"Hi! Let's go on a journey!",pf2:"Hi! Let's learn!",think:"Hi! Let's think and play!",world:"Hi! Let's travel!",story:"Hi! It's story time!",hunt:"Hi! Let's look and find!"};
+let mT=0,mV='home';
+const kname=()=>store.get('name','')||'Kiên';
+function mfig(pose,face){const f=$('#mfig');f.innerHTML=window.CHIBI?`<svg viewBox="0 0 100 150">${window.CHIBI({pose,face})}</svg>`:''}
+function mascot(v){mV=v;const m=$('#masc');clearTimeout(mT);if(!GREET[v]){m.hidden=true;return}
+  m.hidden=false;m.className='masc';mfig('wave','happy');$('#mbub').textContent=GREET[v];mT=setTimeout(()=>{m.className='masc mini';mfig('idle','happy')},3200)}
+function cheer(msg,speak){const m=$('#masc');clearTimeout(mT);m.hidden=false;m.className='masc cheer';mfig('clap','laugh');$('#mbub').textContent=msg||`Great job, ${kname()}!`;party();if(speak)say(msg||`Great job, ${kname()}!`);
+  mT=setTimeout(()=>{if(GREET[mV]){m.className='masc mini';mfig('idle','happy')}else m.hidden=true},3400)}
+$('#mfig').onclick=()=>{if($('#masc').classList.contains('cheer'))return;const m=$('#masc');clearTimeout(mT);m.className='masc';mfig('wave','laugh');$('#mbub').textContent=GREET[mV]||'Hi!';say(GREET[mV]||'Hi!');mT=setTimeout(()=>{m.className='masc mini';mfig('idle','happy')},3200)};
+window.CHEER=cheer;
+function go(v){if(!TT[v])v='home';closeCard();seqId++;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('#ttl').textContent=TT[v];window.scrollTo(0,0);if(v==='find'&&!qcur)nextQ();if(v==='light')lightStart();if(window.ONVIEW)window.ONVIEW(v);setTimeout(()=>mascot(v),60)}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 $('#homeBtn').onclick=()=>{location.hash='';go('home')};
 
@@ -603,7 +633,7 @@ function finfo(){return `<p class="hint" style="text-align:center;margin:0">Mứ
 function bindLv(){$('#flvls').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;flv=+b.dataset.l;store.set('flvl',flv);fr={n:0,ok:0};nextQ()}}
 function fdone(){$('#quiz').innerHTML=`${fhead()}<div class="fend"><div style="font-size:64px">🏆</div><h2>Great job!</h2><p style="font-size:24px;font-weight:900;margin:0">${fr.ok} / ${FN} ⭐</p><p class="hint" style="margin:6px 0 0">Hết 1 lượt. Cho bé nghỉ một chút, hoặc chơi lượt mới.</p>
   <div class="bar"><button class="pill" id="fagain">Play again</button>${flv<3?`<button class="pill" id="fup" style="background:var(--ok)">Next level ▶</button>`:''}</div></div>`;bindLv();
-  say(`Great job! You got ${fr.ok} out of ${FN}!`);if(fr.ok>=8)party();
+  say(`Great job! You got ${fr.ok} out of ${FN}!`);cheer(`${fr.ok} out of ${FN}! Great job, ${kname()}!`);
   $('#fagain').onclick=()=>{fr={n:0,ok:0};nextQ()};const u=$('#fup');if(u)u.onclick=()=>{flv++;store.set('flvl',flv);fr={n:0,ok:0};nextQ()}}
 function adv(){fr.n++;if(fr.n>=FN)fdone();else nextQ()}
 function nextQ(){if(fr.n>=FN){fdone();return}qcur=mkQ();tries=0;const q=qcur;
@@ -651,34 +681,81 @@ $('#canvas').onclick=e=>{const r=e.target.closest('[data-i]');if(!r)return;const
   const names=S?(tpl==='chile'?Array.from({length:n},(_,i)=>`a ${paint[i]} ${S.r[i]}`).join(', '):`${S.r.slice(1).map((nm,i)=>`a ${paint[i+1]} ${nm}`).join(' and ')} on a ${paint[0]} background`):Array.from({length:n},(_,i)=>paint[i]).join(', ');
   const Names=names[0].toUpperCase()+names.slice(1);
   if(chal){if(m&&m[2]===chal[2]){win(2);playSeq([`${Names}.`,`You made ${NM[m[2]]}!`,'Great job!'],{gap:700});$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])} ✓</span>`;chal=null;showPrompt()}else playSeq([`${Names}.`,'Hmm, not yet.','Listen again!'],{gap:700});return}
-  if(m){win();playSeq([`${Names}.`,`That's ${NM[m[2]]}!`,...(m[3]?[m[3]]:[])],{gap:700});$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])}</span>`}
+  if(m){win();cheer(`Great painting, ${kname()}!`);playSeq([`${Names}.`,`That's ${NM[m[2]]}!`,...(m[3]?[m[3]]:[])],{gap:700});$('#pres').innerHTML=`${fimg(m[2])}<span>${disp(m[2])}</span>`}
   else{playSeq([`${Names}.`,'Wow! A new flag!'],{gap:700});$('#pres').innerHTML='<span>A new flag!</span>'}};
 $('#pclr').onclick=()=>{paint=[];$('#pres').innerHTML='';drawCanvas();say('Clear!')};
 $('#pchal').onclick=()=>{const pool=SHAPES[tpl]||['h3','v3','h2'].includes(tpl)?M.filter(x=>x[0]===tpl):M;chal=rnd(pool.length?pool:M);setTpl(chal[0]);showPrompt();playSeq(promptS(chal),{gap:1100})};
 
 /* ---------- Listen & Drive ---------- */
-const DC={ahead:['ahead',['Go straight.','Go ahead.']],left:['left',['Turn left.','Turn left here.']],right:['right',['Turn right.','Turn right here.']],stop:['stop',['Stop.','Stop at the red light.']],slow:['yellow',['Slow down.','Slow down near the school.']]};
-const DN={ahead:'Go straight',left:'Turn left',right:'Turn right',stop:'Stop',slow:'Slow down'};
-let dlv=store.get('dlvl',1),dseq=[],dsent=[],dpick=[],dstreak=0,dbusy=false;
-$('#dbtns').innerHTML=Object.keys(DC).map(k=>`<button data-k="${k}">${sv(sgn(DC[k][0]).d)}<b>${DN[k]}</b></button>`).join('');
-function dmap(prog){$('#dmap').innerHTML=`<rect width="600" height="200" rx="18" fill="#8ed16b"/><rect y="70" width="600" height="70" fill="#2b2f36"/><path d="M0 105H600" stroke="#ffc928" stroke-width="5" stroke-dasharray="26 18"/>
-  <g id="dcar" style="transition:transform 1s ease;transform:translateX(${prog*480}px)"><rect x="20" y="82" width="70" height="26" rx="8" fill="${B}"/><path d="M34 82l10-16h26l10 16z" fill="${B}"/><circle cx="36" cy="110" r="9" fill="#111"/><circle cx="74" cy="110" r="9" fill="#111"/></g>
-  <text x="560" y="58" font-size="40" text-anchor="middle">🏁</text>`}
-function droute(){$('#droute').innerHTML=dseq.map((k,i)=>`<span class="${dpick[i]?'ok':''}">${dpick[i]?sv(sgn(DC[dpick[i]][0]).d):'?'}</span>`).join('<em>→</em>')}
-function dnew(){dbusy=false;dpick=[];const n=dlv;dseq=[];for(let i=0;i<n;i++){let k;do k=rnd(Object.keys(DC));while(dseq.length&&k===dseq[dseq.length-1]);dseq.push(k)}
-  dsent=dseq.map((k,i)=>{const p=rnd(DC[k][1]);return i>0?'Then '+p[0].toLowerCase()+p.slice(1):p});
-  $('#dlv').innerHTML=[1,2,3].map(l=>`<button class="pill ${l===dlv?'':'alt'}" data-l="${l}">Level ${l}</button>`).join('');
-  dmap(0);droute();playSeq(['Listen and drive!',...dsent],{gap:1000})}
-$('#dlv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;dlv=+b.dataset.l;store.set('dlvl',dlv);dstreak=0;dnew()};
-$('#dlisten').onclick=()=>playSeq(dsent,{gap:1000});$('#dslow').onclick=()=>playSeq(dsent,{gap:2200});
-$('#dundo').onclick=()=>{dpick.pop();droute()};$('#dnew').onclick=dnew;
+const DK={ahead:{sg:'ahead',n:'Go straight',s:['Go straight.','Go ahead.'],a:'move'},
+ left:{sg:'left',n:'Turn left',s:['Turn left.'],a:'left'},right:{sg:'right',n:'Turn right',s:['Turn right.'],a:'right'},
+ stop:{sg:'stop',n:'Stop',s:['Stop at the stop sign.'],a:'stop'},slow:{sg:'yellow',n:'Slow down',s:['Slow down at the yellow light.'],a:'slow'},
+ kids:{sg:'kids',n:'Children',s:['Slow down. Watch out for children!'],a:'slow'},walk:{sg:'walk',n:'Crosswalk',s:['Stop at the crosswalk. People walk here.'],a:'stop'},
+ park:{sg:'park',n:'Parking',s:['Park the car at the parking sign.'],a:'park'},bus:{sg:'bus',n:'Bus stop',s:['Stop at the bus stop.'],a:'stop'},
+ horn:{sg:'horn',n:'No honking',s:['Go past the hospital. Do not honk!'],a:'slow'}};
+const DLV=[[3,['ahead','left','right']],[3,['ahead','left','right','stop']],[4,['ahead','left','right','stop','slow']],[4,['ahead','left','right','stop','slow','kids']],[5,['ahead','left','right','stop','slow','kids','walk']],
+ [5,['ahead','left','right','stop','kids','walk','park']],[6,['ahead','left','right','stop','slow','walk','park','bus']],[6,['ahead','left','right','stop','kids','bus','park','horn']],
+ [7,Object.keys(DK)],[8,Object.keys(DK)]];
+const DIRS=[[0,-1],[1,0],[0,1],[-1,0]],PX=c=>6+11*c,PY=r=>8+16.8*r,NC=8,NR=5;
+let dlv=Math.min(store.get('d2lv',1),10),dmax=store.get('d2max',1),dseq=[],dsent=[],dpick=[],dok=0,dbusy=false,dpos=null,dtrail=[],dsim0=null;
+const isMove=k=>DK[k].a!=='stop';
+function dsim(seq){let c=4,r=NR,h=0;const pts=[[c,r]];for(const k of seq){const a=DK[k].a;if(a==='left')h=(h+3)%4;else if(a==='right')h=(h+1)%4;if(a!=='stop'){c+=DIRS[h][0];r+=DIRS[h][1];if(c<0||c>NC||r<0||r>NR||h===2)return null;pts.push([c,r])}}return {c,r,pts}}
+function dgen(){const [n,pool]=DLV[dlv-1];for(let t=0;t<400;t++){const s=[];for(let i=0;i<n;i++){const last=i===n-1;let k,g=0;
+   do{k=rnd(pool);g++}while(g<50&&((s.length&&k===s[s.length-1])||(k==='park'&&!last)||(!isMove(k)&&s.length&&!isMove(s[s.length-1]))||(i===0&&!isMove(k))));s.push(k)}
+   const sim=dsim(s);if(sim)return [s,sim]}return [['ahead','left','right'],dsim(['ahead','left','right'])]}
+const HOUSE=c=>`<svg viewBox="0 0 60 56"><rect x="8" y="22" width="44" height="32" fill="${c}"/><path d="M2 24L30 3L58 24Z" fill="#d9534f"/><rect x="25" y="36" width="11" height="18" fill="#8a5a3b"/><rect x="12" y="29" width="9" height="9" fill="#cfe9ff"/><rect x="40" y="29" width="9" height="9" fill="#cfe9ff"/></svg>`;
+const TREE=`<svg viewBox="0 0 50 64"><rect x="21" y="38" width="8" height="26" fill="#8a5a3b"/><circle cx="25" cy="24" r="21" fill="#3f9b3a"/><circle cx="17" cy="18" r="8" fill="#5cc254"/></svg>`;
+const FLAGB=`<svg viewBox="0 0 44 70"><rect x="2" y="2" width="4" height="68" fill="#333"/><rect x="6" y="2" width="36" height="24" fill="#fff" stroke="#333"/><path d="M6 2h9v6H6zM24 2h9v6h-9zM15 8h9v6h-9zM33 8h9v6h-9zM6 14h9v6H6zM24 14h9v6h-9zM15 20h9v6h-9zM33 20h9v6h-9z" fill="#222"/></svg>`;
+const POLE=id=>`<svg viewBox="0 0 100 190"><rect x="45" y="90" width="10" height="100" fill="#7a7f87"/><svg x="0" y="0" width="100" height="100" viewBox="0 0 100 100">${sgn(id).d}</svg></svg>`;
+const bb=(x,y,w,html,cls='')=>`<div class="bb ${cls}" style="left:${x}%;top:${y}%;width:${w}%">${html}</div>`;
+const CARB=`<svg viewBox="0 0 40 64"><rect x="0" y="8" width="7" height="13" rx="2" fill="#111"/><rect x="33" y="8" width="7" height="13" rx="2" fill="#111"/><rect x="0" y="43" width="7" height="13" rx="2" fill="#111"/><rect x="33" y="43" width="7" height="13" rx="2" fill="#111"/><rect x="4" y="1" width="32" height="62" rx="11" fill="#e8402f"/><rect x="8" y="12" width="24" height="10" rx="3" fill="#cfe9ff"/><rect x="8" y="24" width="24" height="26" rx="5" fill="#2b2f36"/><circle cx="11" cy="4" r="3" fill="#ffe14d"/><circle cx="29" cy="4" r="3" fill="#ffe14d"/></svg>`;
+const DRV=(pose,face)=>`<svg viewBox="0 0 100 100" style="overflow:visible">${window.CHIBI?window.CHIBI({pose:pose||'idle',face:face||'happy'}):''}</svg>`;
+function dground(){let s=`<svg class="gr" viewBox="0 0 900 620"><rect width="900" height="620" rx="20" fill="#8ed16b"/>`;
+  for(let r=0;r<=NR;r++)s+=`<rect x="20" y="${PY(r)*6.2-22}" width="860" height="44" fill="#4a505a"/>`;
+  for(let c=0;c<=NC;c++)s+=`<rect x="${PX(c)*9-22}" y="15" width="44" height="590" fill="#4a505a"/>`;
+  for(let r=0;r<=NR;r++)s+=`<path d="M20 ${PY(r)*6.2}H880" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" opacity=".7"/>`;
+  for(let c=0;c<=NC;c++)s+=`<path d="M${PX(c)*9} 15V605" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" opacity=".7"/>`;
+  return s+`<polyline id="dtrail" fill="none" stroke="#2fd36b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".9" points=""/></svg>`}
+function dscene(end){let s=dground();const cols=['#ffd9a8','#cfe3ff','#ffc9d6','#fff0a8'];
+  for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const x=PX(c+.5),y=PY(r+.62);s+=(r*3+c)%4===1?bb(x,y,6,TREE):bb(x,y,7.5,HOUSE(cols[(r+c*2)%4]))}
+  s+=bb(PX(end[0])+3.6,PY(end[1])-1,5,FLAGB);
+  s+=`<div id="dsigns"></div><div class="dcar" id="dcar"><div class="body" id="dbody">${CARB}</div><div class="bb drv" id="ddrv" style="left:0;top:.8%;width:11%">${DRV()}</div></div>`;
+  $('#dplane').innerHTML=s;dpos={c:4,r:NR,h:0,ang:0};dtrail=[[4,NR]];dcar(0);dtr()}
+function dcar(t){const g=$('#dcar');g.style.transitionDuration=t+'s';g.style.transform=`translate(${PX(dpos.c)}%,${PY(dpos.r)}%)`;$('#dbody').style.transform=`translate(-50%,-50%) rotate(${dpos.ang}deg)`}
+function dtr(){$('#dtrail').setAttribute('points',dtrail.map(([c,r])=>PX(c)*9+','+PY(r)*6.2).join(' '))}
+function dputSign(k,ahead){const sid=DK[k].sg;let c=dpos.c,r=dpos.r;if(ahead){c+=DIRS[dpos.h][0]*.5;r+=DIRS[dpos.h][1]*.5}
+  const ox=dpos.h===0?3.2:dpos.h===1?0:0,oy=dpos.h===0?0:-3;let html=POLE(sid);if(k==='horn')html=`<div class="dsign">${POLE('hosp')}${POLE('horn')}</div>`;
+  $('#dsigns').insertAdjacentHTML('beforeend',bb(PX(c)+ox*1.4,PY(r)+oy,k==='horn'?10:6,html,'pop'))}
+function dmove(t,cb){dpos.c+=DIRS[dpos.h][0];dpos.r+=DIRS[dpos.h][1];dcar(t);setTimeout(()=>{dtrail.push([dpos.c,dpos.r]);dtr();cb&&cb()},t*1000+50)}
+function ddo(k,cb){const a=DK[k].a;
+  if(a==='left'||a==='right'){dputSign(k);dpos.h=(dpos.h+(a==='left'?3:1))%4;dpos.ang+=a==='left'?-90:90;dcar(0);setTimeout(()=>dmove(1.1,cb),700)}
+  else if(a==='move'){dputSign(k);dmove(1.1,cb)}
+  else if(a==='slow'){dputSign(k,true);setTimeout(()=>dmove(2.6,cb),400)}
+  else if(a==='park'){dputSign(k,true);setTimeout(()=>dmove(1.6,cb),300)}
+  else{dputSign(k);setTimeout(cb,1700)}}
+function droute(){$('#droute').innerHTML=dseq.map((k,i)=>`<span class="${dpick[i]?'ok':''}">${dpick[i]?sv(sgn(DK[dpick[i]].sg).d):'?'}</span>`).join('<em>→</em>')}
+function dlvBar(){$('#dlv').innerHTML=DLV.map((_,i)=>{const l=i+1;return `<button class="pill ${l===dlv?'':'alt'} ${l>dmax?'lk':''}" data-l="${l}">${l>dmax?'🔒':l}</button>`}).join('')+`<b style="margin-left:6px">${'●'.repeat(dok)}${'○'.repeat(3-dok)}</b>`}
+function dbtns(){$('#dbtns').innerHTML=DLV[dlv-1][1].map(k=>`<button data-k="${k}">${sv(sgn(DK[k].sg).d)}<b>${DK[k].n}</b></button>`).join('')}
+function dnew(intro){dbusy=false;dpick=[];const [s,sim]=dgen();dseq=s;dsim0=sim;
+  dsent=dseq.map((k,i)=>{const p=rnd(DK[k].s);return i>0?'Then '+p[0].toLowerCase()+p.slice(1):p});
+  dlvBar();dbtns();dscene([sim.c,sim.r]);droute();$('#dnews').innerHTML='';
+  const prev=dlv>1?DLV[dlv-2][1]:[],nw=DLV[dlv-1][1].filter(k=>!prev.includes(k));
+  if(intro&&nw.length&&dlv>1){$('#dnews').innerHTML=nw.map(k=>sv(sgn(DK[k].sg).d)).join('')+`<div>New sign! ${nw.map(k=>DK[k].n).join(', ')}</div>`;
+    playSeq([`Level ${dlv}!`,'New sign!',...nw.flatMap(k=>splitS(sgn(DK[k].sg).s)),'Listen and drive!',...dsent],{gap:1000})}
+  else playSeq([`Level ${dlv}.`,'Listen and drive!',...dsent],{gap:1000})}
+$('#dlv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;if(l>dmax){say(`Finish level ${dmax} first!`);return}dlv=l;store.set('d2lv',dlv);dok=0;dnew(true)};
+$('#dlisten').onclick=()=>playSeq(dsent,{gap:1000});$('#dslow').onclick=()=>playSeq(dsent,{gap:2300});
+$('#dundo').onclick=()=>{if(dbusy)return;say('Start again!');dpick=[];droute();dscene([dsim0.c,dsim0.r])};$('#dnew').onclick=()=>dnew();
 $('#dbtns').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||dbusy)return;const k=b.dataset.k,i=dpick.length;
-  if(k===dseq[i]){dpick.push(k);droute();dmap(dpick.length/dseq.length*.85);say(DN[k]+'!');
-    if(dpick.length===dseq.length){dbusy=true;win(dlv);dstreak++;setTimeout(()=>{dmap(1);say(rnd(['Great driving!','You did it! Super driver!','Perfect! Well done!']))},900);
-      if(dstreak>=5&&dlv<3){dlv++;store.set('dlvl',dlv);dstreak=0;setTimeout(()=>say(`Level ${dlv}! Longer orders now!`),2600)}
-      setTimeout(()=>{if($('#v-light').classList.contains('on'))dnew()},4200)}}
-  else{dstreak=0;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');playSeq([`Not ${DN[k].toLowerCase()}.`,'Listen again.',dsent[i]],{gap:600})}};
-function lightStart(){dnew()}
+  if(k===dseq[i]){dpick.push(k);droute();say(DK[k].n+'!');dbusy=true;
+    ddo(k,()=>{if(dpick.length<dseq.length){dbusy=false;return}
+      $('#ddrv').innerHTML=DRV('clap','laugh');win(Math.ceil(dlv/2));cheer(`Super driver, ${kname()}!`);dok++;
+      say(rnd(['Great driving, Kiên!','You did it! Super driver!','Perfect! Well done!']).replace('Kiên',store.get('name','Kiên')));
+      let up=false;if(dok>=3){dok=0;if(dlv<10){dlv++;up=true;dmax=Math.max(dmax,dlv);store.set('d2max',dmax);store.set('d2lv',dlv)}}
+      dlvBar();setTimeout(()=>{if($('#v-light').classList.contains('on'))dnew(up)},up?3800:3400)})}
+  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');playSeq([`Not ${DK[k].n.toLowerCase()}.`,'Listen again.',dsent[i]],{gap:600})}};
+function lightStart(){dok=0;dnew(true);setTimeout(()=>{if($('#ddrv')&&!$('#ddrv svg').innerHTML)$('#ddrv').innerHTML=DRV()},400)}
+window.DDBG=()=>({dseq,dpos,dlv,dmax});
 
 /* ---------- parents ---------- */
 const LAD=[['Cờ → Màu sắc','red, blue, green, yellow… “The flag is red and white.”'],['Cờ → Con số','đếm sao: “How many stars? Five stars!”'],['Biển báo → Hình khối','circle, triangle, square, octagon'],['Biển báo → Động từ','stop, go, walk, turn, slow down, wait'],['Cờ → Con vật','eagle (Mexico), dragon (Bhutan, Wales), bird (Uganda), leaf (Canada)'],['Cờ → Thế giới quanh bé','food, weather, people: “In Japan, people eat sushi.”'],['→ Cảm xúc & giao tiếp','“I like Brazil. Which flag do you like? Why?”']];

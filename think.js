@@ -42,7 +42,7 @@ function frame(inner){$('#tkbody').innerHTML=`<div class="bar" style="justify-co
   <p class="hint">Trò chơi tư duy: phân loại, quy luật, so sánh, sắp xếp thứ tự, ứng xử. Level 1 dùng cờ và biển báo; đúng liền 5 câu sẽ tự lên level — càng lên cao càng ít cờ, nhiều kiến thức cuộc sống.</p>`;
   $('#tkg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;g=b.dataset.g;run()};
   $('#tkl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lvl=+b.dataset.l;store.set('tlvl',lvl);streak=0;run()}}
-function good(n=1){win(n);streak++;if(streak>=5&&lvl<3){lvl++;store.set('tlvl',lvl);streak=0;setTimeout(()=>say(`Level ${lvl}! Super!`),1800)}}
+function good(n=1){win(n);streak++;if(streak>=5&&lvl<3){lvl++;store.set('tlvl',lvl);streak=0;setTimeout(()=>{say(`Level ${lvl}! Super!`);window.CHEER&&window.CHEER(`Level ${lvl}! Super!`)},1800)}}
 const pickL=o=>o[lvl]||o[1];
 function run(){rid++;({match,sort,next,more,first,do:doit})[g]()}
 const Q=q=>`<button class="q" id="tq" style="font-size:clamp(24px,4.5vw,40px)">${esc(q)}<small class="ipa">${esc(ipaOf(q))}</small></button>`;

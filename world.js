@@ -57,7 +57,7 @@ function draw(){rid++;const tabs=`<div class="bar" style="justify-content:flex-s
     $('#wbody .wcl').onclick=e=>{const b=e.target.closest('button');if(!b)return;country(b.dataset.c)}}}
 let seen=new Set();
 const stamps=()=>store.get('stamps',[]);
-function stampCheck(c){if(seen.size<4||stamps().includes(c))return;const s=[...stamps(),c];store.set('stamps',s);setTimeout(()=>{A.closeCard();win(2);A.party();A.playSeq([`Stamp!`,`You visited ${NM[c]}!`,`You have ${s.length} stamps.`],{gap:700});country(c)},6500)}
+function stampCheck(c){if(seen.size<4||stamps().includes(c))return;const s=[...stamps(),c];store.set('stamps',s);setTimeout(()=>{A.closeCard();win(2);window.CHEER&&window.CHEER(`Stamp! You visited ${NM[c]}!`);A.playSeq([`Stamp!`,`You visited ${NM[c]}!`,`You have ${s.length} stamps.`],{gap:700});country(c)},6500)}
 function country(c){const x=C.find(y=>y.c===c),nm=NM[c];mode='country';if(window.__lastC!==c){seen=new Set();window.__lastC=c}
   const tiles=[['lm','What do you see?',`I see ${x.lm[1]}.`,x.lm],['an','What do you see?',`I see ${ART(x.an[1])}.`,x.an],['fd','What do you have?',`I have ${x.fd[1]}.`,x.fd],['w','How is the weather?','',x.w]];
   $('#wbody').innerHTML=`<div class="bar" style="justify-content:flex-start"><button class="pill alt" id="wback">◀ ${CONT[x.k][0]}</button></div>
