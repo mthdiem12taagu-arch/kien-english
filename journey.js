@@ -87,23 +87,27 @@ function storyList(){sti=null;
   <div class="stl">${STORIES.map((s,i)=>`<button data-i="${i}"><span class="ste">${s.e}</span><b>${esc(fill(s.t))}</b><small>${esc(s.u)} · ${s.p.length} trang</small></button>`).join('')}</div>`;
   $('#stbody .stl').onclick=e=>{const b=e.target.closest('button');if(!b)return;sti=+b.dataset.i;PP=STORIES[sti].p;pg=0;say(fill(STORIES[sti].t));setTimeout(drawStory,50)}}
 function drawStory(){const P=PP,p=P[pg],en=fill(p.en);qmode=false;
+  const SS=A.splitS(en),VV=A.splitS(fill(p.vi));
   $('#stbody').innerHTML=`<div class="bar" style="justify-content:flex-start"><button class="pill alt" id="stback">◀ Stories</button><b style="font-size:20px">${esc(fill(STORIES[sti].t))}</b></div><div class="pdots">${P.map((_,i)=>`<i class="${i===pg?'on':''}"></i>`).join('')}</div>
   <div class="scene" id="scene">${sceneSvg(p.bg,p.it)}</div>
-  <div class="sent" id="stsent" style="font-size:clamp(22px,3.6vw,34px)">${en.split(' ').map((w,i)=>`<button data-i="${i}" data-w="${esc(w)}"><span>${esc(w)}</span><small class="ipa">${esc(A.ipaW(w)||'')}</small></button>`).join('')}</div>
-  <p class="vi">${esc(fill(p.vi))}</p>
-  <div class="bar"><button class="pill alt" id="stp">◀</button><button class="pill" id="stl">Listen</button><button class="pill alt" id="stv">Tiếng Việt</button><button class="pill alt" id="stq" style="background:var(--yel);color:#2b2200">Question</button><button class="pill alt" id="stn">▶</button></div>
-  <p class="hint" style="text-align:center;margin:0">Trang ${pg+1}/${P.length}. Chạm vào nhân vật, con vật trong tranh để nghe từ và câu. Bấm “Question” để trả lời câu hỏi.</p>`;
-  const words=en.split(' '),els=[...document.querySelectorAll('#stsent button')];
-  const read=()=>window.KARAOKE?window.KARAOKE(words,els):say(en);
-  $('#stl').onclick=read;$('#stv').onclick=()=>{cap(fill(p.vi));try{speechSynthesis.cancel()}catch(e){}if(!sayL(fill(p.vi),'vi'))say('Vietnamese voice is not on this tablet.')};
-  $('#stsent').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w.replace(/[.,!?]/g,''))};
-  $('#stback').onclick=storyList;$('#stp').onclick=()=>{pg=(pg-1+P.length)%P.length;drawStory()};$('#stn').onclick=()=>{if(pg===P.length-1){win();storyList();say('The end! Great listening!');return}pg++;drawStory()};
-  $('#stq').onclick=()=>{qmode=true;say(p.q[0]);document.querySelectorAll('#scene .hs').forEach(g=>g.classList.remove('no'))};
+  <div class="ssent" id="stsent">${SS.map((x,k)=>`<div class="srow2" data-k="${k}"><button class="sp" data-k="${k}" aria-label="Play">▶</button><div class="sent" style="font-size:clamp(22px,3.4vw,32px);justify-content:flex-start">${x.split(' ').map(w=>`<button data-w="${esc(w)}"><span>${esc(w)}</span><small class="ipa">${esc(A.ipaW(w)||'')}</small></button>`).join('')}</div></div>`).join('')}</div>
+  <p class="vi" style="text-align:center">${esc(fill(p.vi))}</p>
+  <div class="bar"><button class="pill alt" id="stp">◀</button><button class="pill" id="stl">▶ Play all</button><button class="pill alt" id="stv">Tiếng Việt</button><button class="pill alt" id="stq" style="background:var(--yel);color:#2b2200">Question</button><button class="pill alt" id="stn">▶▶</button></div>
+  <p class="hint" style="text-align:center;margin:0">Trang ${pg+1}/${P.length}. ▶ ở đầu mỗi câu để nghe riêng câu đó; “Play all” đọc cả trang, nghỉ giữa các câu (chỉnh độ dài nghỉ ở Góc bố mẹ). Chạm vào chữ để nghe từng từ, chạm vào tranh để nghe tên.</p>`;
+  const rows=[...document.querySelectorAll('#stsent .srow2')];let pid=0,wt=null;
+  const hl=k=>{clearInterval(wt);rows.forEach((r,j)=>{r.classList.toggle('sp-on',j===k);r.querySelectorAll('.sent button').forEach(b=>b.classList.remove('hl'))});if(k<0)return;const ws=[...rows[k].querySelectorAll('.sent button')];let i=0;ws[0]&&ws[0].classList.add('hl');wt=setInterval(()=>{ws.forEach(b=>b.classList.remove('hl'));i++;if(i>=ws.length){clearInterval(wt);return}ws[i].classList.add('hl')},430/(A.rate()||.85))};
+  const btn=on=>{$('#stl').textContent=on?'⏸ Pause':'▶ Play all'};
+  const playAll=()=>{btn(true);pid=A.playSeq(SS,{onStart:hl,onDone:()=>{hl(-1);btn(false)}})};
+  $('#stl').onclick=()=>{if(A.isPlaying(pid)){A.stopSpeak();hl(-1);btn(false)}else playAll()};
+  $('#stv').onclick=()=>{A.stopSpeak();hl(-1);btn(false);if(!sayL(fill(p.vi),'vi'))say('Vietnamese voice is not on this tablet.')};
+  $('#stsent').onclick=e=>{const sp=e.target.closest('.sp');if(sp){const k=+sp.dataset.k;btn(false);hl(k);A.playSeq([SS[k]],{onDone:()=>hl(-1)});return}const b=e.target.closest('[data-w]');if(b){btn(false);say(b.dataset.w.replace(/[.,!?]/g,''))}};
+  $('#stback').onclick=()=>{A.stopSpeak();storyList()};$('#stp').onclick=()=>{pg=(pg-1+P.length)%P.length;drawStory()};$('#stn').onclick=()=>{if(pg===P.length-1){win();storyList();say('The end! Great listening!');return}pg++;drawStory()};
+  $('#stq').onclick=()=>{A.stopSpeak();hl(-1);btn(false);qmode=true;say(p.q[0]);document.querySelectorAll('#scene .hs').forEach(g=>g.classList.remove('no'))};
   let tries=0;
-  $('#scene').onclick=e=>{const g=e.target.closest('.hs');if(!g)return;const it=p.it.find(x=>x[0]===g.dataset.h);bounce(g);
+  $('#scene').onclick=e=>{const g=e.target.closest('.hs');if(!g)return;const it=p.it.find(x=>x[0]===g.dataset.h);bounce(g);btn(false);hl(-1);
     if(qmode){if(it[0]===p.q[1]){say(`Yes! ${fill(it[6])}`);if(!tries)win();qmode=false}else{tries++;g.classList.add('no');say(`That's the ${fill(it[5])}. ${p.q[0]}`)}}
     else say(`${fill(it[5])}. ${fill(it[6])}`)};
-  setTimeout(read,250)}
+  setTimeout(playAll,300)}
 
 /* ===== Picture Hunt: one big picture ===== */
 const H=[
@@ -130,20 +134,65 @@ const H=[
 const HQ=[['Who is waving?',['kien']],['Who is jumping?',['mai']],['Who is clapping?',['nam']],['Who is sleeping?',['lan']],['Who is crying?',['bin']],['Who is laughing?',['an']],
 ['Where is the elephant?',['elephant']],['Where is the giraffe?',['giraffe']],['Where is the monkey?',['monkey']],['Where is the lion?',['lion']],['Where is the dragon?',['dragon']],['Where is the cat?',['cat']],['Where is the dog?',['dog']],['Where is the ball?',['ball']],
 ['Who can swim?',['duck','fish']],['Who can fly?',['bird']],['Who is tall?',['giraffe']],['Who is big and gray?',['elephant']],['Who says roar?',['lion']],['Who says meow?',['cat']],['Who is in the tree?',['monkey']],['What fell down?',['ice']],['Where is the sun?',['sun']],['Who can jump?',['rabbit','mai']]];
-let hm='explore',hq=null,htries=0;
-function drawHunt(){
-  $('#hbody').innerHTML=`<div class="bar" style="justify-content:flex-start"><button class="pill ${hm==='explore'?'':'alt'}" data-m="explore">Explore</button><button class="pill ${hm==='find'?'':'alt'}" data-m="find">Find it!</button></div>
-   <div class="q" id="hq" style="min-height:1.1em">${hm==='find'?'':'Dragon Park'}</div>
-   <div class="scene" id="hscene">${sceneSvg('park',H)}</div>
-   <div class="bar"><button class="pill alt" id="hl">Listen again</button><button class="pill" id="hn" style="${hm==='find'?'':'display:none'}">Next</button></div>
-   <p class="hint" style="margin:0">Một bức tranh lớn: 14 con vật và 6 bạn nhỏ đang làm động tác (wave, jump, clap, sleep, cry, laugh). <b>Explore</b>: chạm để nghe. <b>Find it!</b>: nghe câu hỏi (Who is jumping? Who can swim?) rồi chạm vào tranh.</p>`;
-  $('#hbody .bar').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;hm=b.dataset.m;drawHunt();if(hm==='find')nextH();else say('Dragon Park! Tap and listen.')};
-  $('#hl').onclick=()=>hq?say(hq[0]):say('Dragon Park!');$('#hn').onclick=nextH;
-  $('#hscene').onclick=e=>{const g=e.target.closest('.hs');if(!g)return;const it=H.find(x=>x[0]===g.dataset.h);bounce(g);
-    if(hm==='find'&&hq){if(hq[1].includes(it[0])){const ok=`Yes! ${fill(it[6])}`;say(ok);if(!htries)win();const r=++rid;setTimeout(()=>{if(r===rid&&hm==='find'&&$('#v-hunt').classList.contains('on'))nextH()},Math.max(2800,ok.length*85))}
-      else{htries++;g.classList.add('no');say(`That's ${fill(it[5])}. ${hq[0]}`)}}
-    else say(`${fill(it[5])}. ${fill(it[6])}`)}}
-function nextH(){let n;do n=rnd(HQ);while(hq&&n===hq&&HQ.length>1);hq=n;htries=0;$('#hq').textContent=hq[0];document.querySelectorAll('#hscene .hs').forEach(g=>g.classList.remove('no'));say(hq[0])}
+const K2=(pose,face,girl,shirt,pants)=>({c:{pose,face:face||'happy',girl:!!girl,shirt:shirt||'#ffc928',pants:pants||'#1f5fbf'}});
+const SC={
+park:{n:'Dragon Park',e:'🐉',bg:'park',it:H,hq:HQ},
+class:{n:'Classroom',e:'🏫',bg:'class',it:[
+['teacher',690,290,110,'🧑‍🏫','teacher','The teacher is kind.'],['kien',150,310,105,K2('point'),'{N}','{N} is pointing.'],['mai',290,315,95,K2('wave','happy',1,'#ff8fb3','#7a5cc7'),'Mai','Mai is waving.'],
+['flag',60,70,60,'flag:vn','flag','It is red and yellow.'],['chair1',420,430,64,'🪑','chair','It is brown.'],['chair2',590,430,64,'🪑','chair','It is brown.'],['table',505,380,130,'v:table','table','It is big.'],
+['cr1',450,330,40,'🖍️','crayon','It is red.'],['cr2',500,325,40,'🖍️','crayon','It is red.'],['cr3',550,330,40,'🖍️','crayon','It is red.'],['books',760,180,60,'📚','books','They are on the shelf.'],
+['puppet',760,400,90,'v:puppet','puppet','It is funny.'],['scissors',380,470,44,'✂️','scissors','Be careful!'],['ball',240,460,46,'⚽','ball','It is round.'],['globe',665,90,56,'🌍','globe','It is the world!']]},
+play:{n:'Playground',e:'🛝',bg:'forest',it:[
+['swing',230,330,150,'v:swing','swing','It is blue.'],['slide',480,330,150,'v:slide','slide','It is yellow. Whee!'],['trike',690,430,90,'v:tricycle','tricycle','It has three wheels.'],
+['kite',600,110,70,'🪁','kite','It is up in the sky.'],['b1',330,450,40,'⚽','ball','It is round.'],['b2',380,455,40,'⚽','ball','It is round.'],
+['bl1',80,150,48,'🎈','balloon','It is red.'],['bl2',125,135,48,'🎈','balloon','It is red.'],['bl3',100,190,48,'🎈','balloon','It is red.'],
+['kien',100,350,100,K2('jump','laugh'),'{N}','{N} is jumping.'],['mai',600,340,95,K2('clap','laugh',1,'#ff8fb3','#7a5cc7'),'Mai','Mai is clapping.'],
+['dog',770,450,50,'🐶','dog','It says woof woof.'],['bird1',400,90,40,'🐦','bird','It can fly.'],['bird2',450,70,40,'🐦','bird','It can fly.']]},
+picnic:{n:'Picnic',e:'🧺',bg:'park',it:[
+['kien',90,330,100,K2('idle','laugh'),'{N}','{N} is happy.'],['mai',230,330,95,K2('hug','laugh',1,'#ff8fb3','#7a5cc7'),'Mai','Mai is hungry.'],
+['sand',340,440,56,'🥪','sandwich','It is yummy.'],['a1',410,450,44,'🍎','apple','It is red.'],['a2',450,455,44,'🍎','apple','It is red.'],['a3',430,415,44,'🍎','apple','It is red.'],
+['ck1',510,450,40,'🍪','cookie','It is sweet.'],['ck2',550,455,40,'🍪','cookie','It is sweet.'],['car1',620,455,44,'🥕','carrot','It is orange.'],['car2',660,450,44,'🥕','carrot','It is orange.'],
+['milk',300,380,50,'🥛','milk','It is white.'],['lem',360,370,50,'v:lemonade','lemonade','It is yellow.'],['box',740,440,56,'🍱','lunch box','It has rice.'],
+['ant1',480,400,28,'🐜','ant','It is small.'],['ant2',505,395,28,'🐜','ant','It is small.'],['ant3',530,400,28,'🐜','ant','It is small.'],['rabbit',760,330,64,'🐇','rabbit','It likes carrots.']]},
+street:{n:'Busy Street',e:'🚦',bg:'road',it:[
+['police',560,250,70,'👮','police officer','The police officer helps us.'],['ff',700,255,70,'🧑‍🚒','firefighter','The firefighter is brave.'],['ftruck',640,410,100,'🚒','fire truck','It is red.'],
+['bus',140,405,100,'🚌','bus','It is big.'],['taxi',400,425,64,'🚕','taxi','It is yellow.'],['m1',270,440,48,'🏍️','motorbike','It goes vroom!'],['m2',500,395,48,'🏍️','motorbike','It goes vroom!'],['m3',300,385,48,'🏍️','motorbike','It goes vroom!'],
+['stop',60,250,70,'sign:stop','stop sign','It is red.'],['light',230,250,70,'sign:red','red light','Stop and wait!'],['hosp',770,240,56,'sign:hosp','hospital sign','H is for hospital.'],
+['kien',420,255,90,K2('idle'),'{N}','{N} is waiting.'],['dog',330,280,44,'🐕','dog','It is walking.']]}};
+const PLR={fish:'fish',sheep:'sheep',scissors:'scissors',books:'books'};
+const plw=w=>PLR[w]||(w.endsWith('s')?w:w+'s');
+const isWho=it=>typeof it[4]==='object'||/teacher|police|firefighter/.test(it[5]);
+const art2=w=>/^(the |a |an )/.test(w)||/s$/.test(w)&&!/bus|glass/.test(w)?w:(/^[aeiou]/i.test(w)?'an ':'a ')+w;
+let hk='park',hm='explore',hq=null,htries=0,mis2=null;
+function lineOf(it){const w=fill(it[5]);if(typeof it[4]==='object')return `Who is this? This is ${w}. ${fill(it[6])}`;if(/teacher|police|firefighter/.test(it[5]))return `Who is this? This is ${art2(w)}. ${fill(it[6])}`;return `What do you see? I see ${art2(w)}. ${fill(it[6])}`}
+function groups(S){const g={};S.it.forEach(x=>{if(typeof x[4]!=='object')(g[x[5]]=g[x[5]]||[]).push(x)});return g}
+function drawHunt(){const S=SC[hk];
+  $('#hbody').innerHTML=`<div class="tabs" id="hsc">${Object.entries(SC).map(([k,s])=>`<button data-k="${k}" aria-pressed="${k===hk}"><span class="te">${s.e}</span>${s.n}</button>`).join('')}</div>
+   <div class="bar" style="justify-content:flex-start" id="hmodes">${[['explore','Explore'],['find','Find it!'],['mission','Mission'],['count','Count']].map(([k,n])=>`<button class="pill ${hm===k?'':'alt'}" data-m="${k}">${n}</button>`).join('')}</div>
+   <div id="htop"></div>
+   <div class="scene" id="hscene">${sceneSvg(S.bg,S.it)}</div>
+   <div class="bar"><button class="pill alt" id="hl">🔊 Listen again</button><button class="pill" id="hn" style="${hm==='explore'?'display:none':''}">New ▶</button></div>
+   <p class="hint" style="margin:0"><b>Explore</b>: chạm để nghe “What do you see? I see…”. <b>Find it!</b>: nghe câu hỏi rồi chạm. <b>Mission</b>: tìm đủ 4 thứ trong danh sách (chạm 🔊 để nghe từ). <b>Count</b>: đếm “How many … do you see?”. Các cảnh Classroom, Playground, Picnic, Busy Street dùng từ vựng PF2.</p>`;
+  $('#hsc').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;hk=b.dataset.k;say(SC[hk].n+'!');start()};
+  $('#hmodes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;hm=b.dataset.m;start()};
+  $('#hl').onclick=()=>{if(hm==='mission'&&mis2)say(`Find: ${mis2.ws.filter(w=>!mis2.got.includes(w)).map(art2).join(', ')}.`);else if(hq)say(hq.q);else say(S.n+'!')};$('#hn').onclick=start;
+  $('#hscene').onclick=e=>{const g=e.target.closest('.hs');if(!g)return;const it=S.it.find(x=>x[0]===g.dataset.h);bounce(g);tap(it,g)}}
+function start(){drawHunt();hq=null;mis2=null;const S=SC[hk];
+  if(hm==='explore'){say(`${S.n}! What do you see?`);return}
+  if(hm==='find'){const qs=[...(S.hq||[]).map(([q,a])=>({q,a})),...S.it.filter(x=>!isWho(x)).map(x=>({q:`Where is the ${x[5]}?`,a:S.it.filter(y=>y[5]===x[5]).map(y=>y[0])})),...S.it.filter(x=>typeof x[4]==='object').map(x=>({q:`Who is ${fill(x[6]).split(' is ')[1].replace(/[.!]/g,'').split(' ')[0]}?`,a:[x[0]]}))];hq=rnd(qs);htries=0;$('#htop').innerHTML=`<div class="q" style="font-size:clamp(24px,4.5vw,40px)">${esc(hq.q)}<small class="ipa">${esc(A.ipaOf(hq.q))}</small></div>`;say(hq.q);return}
+  if(hm==='mission'){const ws=shuf([...new Set(S.it.filter(x=>typeof x[4]!=='object').map(x=>x[5]))]).slice(0,4);mis2={ws,got:[]};drawMis();A.playSeq(['Mission!',`Find ${ws.length} things.`,...ws.map(w=>art2(w)[0].toUpperCase()+art2(w).slice(1)+'.')],{gap:900});return}
+  if(hm==='count'){const g=groups(S),ks=Object.keys(g).filter(k=>g[k].length>1),pool=ks.length?ks:Object.keys(g);const w=rnd(pool),n=g[w].length;const q=`How many ${plw(w)} do you see?`;hq={q,count:n,w};
+    const opts=shuf([n,...shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,2)]);htries=0;
+    $('#htop').innerHTML=`<div class="q" style="font-size:clamp(24px,4.5vw,40px)">${esc(q)}<small class="ipa">${esc(A.ipaOf(q))}</small></div><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr));width:min(420px,100%);margin:6px auto">${opts.map(x=>`<button class="opt hc" data-n="${x}" style="min-height:70px;font-size:40px">${x}</button>`).join('')}</div>`;
+    say(q);$('#htop').onclick=e=>{const b=e.target.closest('.hc');if(!b||b.classList.contains('no'))return;const x=+b.dataset.n;if(x===n){b.classList.add('yes');const ans=`I see ${NUMW[n]} ${n>1?plw(w):w}.`;say(`Yes! ${ans}`);if(!htries)win();setTimeout(()=>{if(hm==='count'&&$('#v-hunt').classList.contains('on'))start()},2800)}else{htries++;b.classList.add('no');say("Let's count again!")}}}}
+window.HUNT={SC,lineOf,art2,plw};
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+function drawMis(){$('#htop').innerHTML=`<div class="mis">${mis2.ws.map(w=>`<button data-w="${esc(w)}" class="${mis2.got.includes(w)?'ok':''}"><span>🔊</span>${mis2.got.includes(w)?'✓ ':''}${esc(w)}<small class="ipa">${esc(A.ipaOf(w))}</small></button>`).join('')}</div>`;
+  $('#htop .mis').onclick=e=>{const b=e.target.closest('[data-w]');if(b)say(art2(b.dataset.w)+'.')}}
+function tap(it,g){if(hm==='explore'){say(lineOf(it));return}
+  if(hm==='find'&&hq){if(hq.a.includes(it[0])){const ok=`Yes! ${lineOf(it).split('? ')[1]||''}`;say(ok);if(!htries)win();const r=++rid;setTimeout(()=>{if(r===rid&&hm==='find'&&$('#v-hunt').classList.contains('on'))start()},Math.max(2800,ok.length*85))}else{htries++;g.classList.add('no');say(`That's ${art2(fill(it[5]))}. ${hq.q}`)}return}
+  if(hm==='mission'&&mis2){const w=it[5];if(mis2.ws.includes(w)&&!mis2.got.includes(w)){mis2.got.push(w);drawMis();say(`I see ${art2(w)}!`);if(mis2.got.length===mis2.ws.length){win(2);party();setTimeout(()=>say('Mission complete! Great looking!'),1200)}}else say(`That's ${art2(fill(w))}.`);return}
+  say(lineOf(it))}
 
 /* ===== Journey map + companion ===== */
 const ST=[
@@ -151,7 +200,7 @@ const ST=[
 {t:'Flag World',e:'🚩',v:'flags',s:"Let's visit the flags! Tap a flag. Then say it!",vi:'Xem cờ, nói tên nước'},
 {t:'Hello',e:'👋',v:'topics',set:()=>window.TOPIC_SET('hello','learn'),s:"Let's learn to say hello!",vi:'Chào hỏi'},
 {t:'Sign Street',e:'🛑',v:'signs',s:"Road signs! Tap a sign and say it.",vi:'Biển báo'},
-{t:'Traffic Light',e:'🚦',v:'light',s:"Red light, green light! Drive the car.",vi:'Đèn giao thông'},
+{t:'Listen & Drive',e:'🚦',v:'light',s:"Listen and drive! Turn left, turn right, go straight!",vi:'Nghe lệnh lái xe'},
 {t:'Fruit',e:'🍌',v:'topics',set:()=>window.TOPIC_SET('fruit','play'),s:"Fruit time! Listen and find the fruit.",vi:'Trái cây'},
 {t:'Story Time',e:'📖',v:'story',s:"Story time! The little lost dragon. Answer the questions!",vi:'Nghe truyện, trả lời câu hỏi'},
 {t:'Animals',e:'🐼',v:'topics',set:()=>window.TOPIC_SET('animals','play'),s:"Animals! Listen and find.",vi:'Động vật'},
@@ -195,6 +244,6 @@ window.ONWIN=n=>{if(!mis)return;mis.got+=n;hud();if(mis.got>=mis.need){const i=m
     extra:`<button class="good" id="jback" style="font-size:22px">Back to the map</button>`});$('#jback').onclick=()=>{closeCard();location.hash='journey'}},1600)}};
 
 const prev=window.ONVIEW;
-window.ONVIEW=v=>{if(prev)prev(v);if(v==='journey')drawJourney();else if(v==='story'){if(sti==null)storyList();else drawStory()}else if(v==='hunt'){hq=null;drawHunt();say('Dragon Park! Tap and listen.')}hud()};
+window.ONVIEW=v=>{if(prev)prev(v);if(v==='journey')drawJourney();else if(v==='story'){if(sti==null)storyList();else drawStory()}else if(v==='hunt'){start()}hud()};
 const v0=location.hash.slice(1);if(['journey','story','hunt'].includes(v0))window.ONVIEW(v0);
 }

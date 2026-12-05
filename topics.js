@@ -133,7 +133,15 @@ const T=[
 
 let tk='body',tmode='learn';
 const SPK={'Nǐ hǎo':'Nee how','Ciao':'Chow','Olá':'Oh-lah','Xin chào':'Sin chow'};const sp=t=>t.replace(/Nǐ hǎo|Ciao|Olá|Xin chào/g,m=>SPK[m]);
-const it2o=(t,x)=>({kind:'w',pic:x[0],word:x[1],line:fill(x[2])+(x[4]?' '+x[4]:''),echo:x[1],
+const art=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
+const PLW=new Set(['eyes','ears','teeth','grapes','blocks']);
+const PEOPLE=new Set(['mom','dad','baby','grandma','grandpa','brother','sister']);
+const ADJ=new Set(['big','small','tall']);
+function pre(k,w){if(k==='body')return PLW.has(w)?`What are these? They are my ${w}.`:`What is this? It is my ${w}.`;
+  if(k==='fruit'||k==='animals'||k==='go')return `What do you see? I see ${PLW.has(w)?w:art(w)}.`;
+  if(k==='family')return PEOPLE.has(w)?`Who is this? This is my ${w}.`:ADJ.has(w)?'':PLW.has(w)?`What are these? They are ${w}.`:`What is this? It is ${art(w)}.`;
+  if(k==='feel')return 'How do you feel?';if(k==='weather')return 'How is the weather?';if(k==='jobs')return `Who is this? This is ${art(w)}.`;return ''}
+const it2o=(t,x)=>({kind:'w',pic:x[0],word:x[1],line:[pre(t.k,x[1]),fill(x[2]),x[4]||''].filter(Boolean).join(' '),echo:x[1],
   extra:x[3]?`<div class="bridge">${pic(x[3],'em')}<span>${esc(x[4])}</span></div>`:'',
   after:x[5]?()=>{setTimeout(()=>sayL(x[5],x[6]),200)}:null});
 function drawTopics(){
